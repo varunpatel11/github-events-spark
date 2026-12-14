@@ -5,8 +5,6 @@ from __future__ import annotations
 from pyspark.sql import DataFrame, Window
 from pyspark.sql import functions as F
 
-HUMANS = ~F.col("is_bot")
-
 
 def _ratio(numerator, denominator, scale: float = 1.0, digits: int = 2):
     """numerator * scale / denominator, null when the denominator is 0 (ANSI mode would raise)."""
@@ -14,7 +12,7 @@ def _ratio(numerator, denominator, scale: float = 1.0, digits: int = 2):
 
 
 def humans(silver: DataFrame) -> DataFrame:
-    return silver.where(HUMANS)
+    return silver.where(~F.col("is_bot"))
 
 
 def daily_activity(events: DataFrame) -> DataFrame:
