@@ -19,8 +19,8 @@ on:
         description: Runs per experiment variant (best is reported, all are kept)
         default: "2"
       driver_memory:
-        description: Spark driver heap (local mode runs everything in the driver JVM)
-        default: "10g"
+        description: Spark driver heap, e.g. 10g; auto = 65% of the runner's RAM (local mode runs in the driver JVM)
+        default: "auto"
 
 permissions:
   contents: read
@@ -73,6 +73,10 @@ jobs:
 
       - name: Runner spec
         run: |
+          if [ "$DRIVER_MEMORY" = "auto" ]; then
+            mem_mb=$(free -m | awk '/^Mem:/{print $2}')
+            echo "DRIVER_MEMORY=$((mem_mb * 65 / 100 / 1024))g" >> "$GITHUB_ENV"
+          fi
           mkdir -p build
           {
             echo "image: ${ImageOS:-unknown} ${ImageVersion:-}"
