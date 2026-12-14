@@ -67,6 +67,12 @@ def test_record_counter_counts_blank_line_split_across_chunks():
     assert _count(data, 1) == 2
 
 
+def test_count_local_reads_plain_json_lines(tmp_path):
+    plain = tmp_path / "2025-01-15-14.json"
+    plain.write_bytes(b'{"a":1}\n\n{"a":2}')
+    assert count_local(plain)["records"] == 2
+
+
 def test_fetch_and_count_local_agree(tmp_path):
     lines = b"".join(b'{"id":"%d"}\n' % i for i in range(2500))
     src = tmp_path / "src.json.gz"

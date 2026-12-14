@@ -23,15 +23,22 @@ _BLANK_LINE = re.compile(rb"(?<=\n)\n")
 
 
 class RecordCounter:
-    """Counts non-blank newline-delimited records in a (possibly multi-member) gzip byte stream."""
+    """Counts non-blank newline-delimited records in a (possibly multi-member) gzip byte stream.
 
-    def __init__(self) -> None:
+    With gzipped=False it counts a plain JSON-lines stream the same way.
+    """
+
+    def __init__(self, gzipped: bool = True) -> None:
+        self._gzipped = gzipped
         self._inflater = zlib.decompressobj(zlib.MAX_WBITS | 16)
         self.records = 0
         self.uncompressed_bytes = 0
         self._last_byte = b"\n"
 
     def feed(self, data: bytes) -> None:
+        if not self._gzipped:
+            self._count(data)
+            return
         while data:
             out = self._inflater.decompress(data)
             self._count(out)
@@ -54,8 +61,8 @@ class RecordCounter:
 
     def finish(self) -> int:
         """Return the record count, including a final line without a trailing newline."""
-        tail = self._inflater.flush()
-        self._count(tail)
+        if self._gzipped:
+            self._count(self._inflater.flush())
         if self._last_byte != b"\n":
             self.records += 1
             self._last_byte = b"\n"
@@ -97,7 +104,7 @@ def fetch(url: str, dest: Path, retries: int = 5, timeout: int = 120) -> dict:
 
 def count_local(path: Path) -> dict:
     """Manifest entry for a file already on disk (used for the committed sample)."""
-    counter = RecordCounter()
+    counter = RecordCounter(gzipped=path.suffix == ".gz")
     with path.open("rb") as source:
         while chunk := source.read(CHUNK_BYTES):
             counter.feed(chunk)
