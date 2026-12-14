@@ -1,0 +1,118 @@
+name: Benchmark
+
+# Downloads a real GH Archive range, runs the full pipeline and the before/after experiments on a
+# GitHub-hosted runner, and uploads the JSON metrics. The README's numbers come from this workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: First UTC day (YYYY-MM-DD)
+        default: "2025-01-15"
+      days:
+        description: Number of days (24 hourly files each)
+        default: "1"
+      hours:
+        description: Optional override, number of hours from start_date (blank = days x 24)
+        default: ""
+      repeats:
+        description: Runs per experiment variant (best is reported, all are kept)
+        default: "2"
+      driver_memory:
+        description: Spark driver heap (local mode runs everything in the driver JVM)
+        default: "10g"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHON_VERSION: "3.12"
+      START_DATE: ${{ inputs.start_date }}
+      DAYS: ${{ inputs.days }}
+      HOURS: ${{ inputs.hours }}
+      REPEATS: ${{ inputs.repeats }}
+      DRIVER_MEMORY: ${{ inputs.driver_memory }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Free disk space (preinstalled SDKs this job does not use)
+        run: |
+          df -h / /mnt || true
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /usr/local/share/boost /opt/hostedtoolcache/CodeQL || true
+          sudo docker image prune --all --force > /dev/null || true
+          df -h / /mnt || true
+
+      - name: Pick the disk with the most free space for data and Spark scratch
+        run: |
+          root_free=$(df --output=avail -B1 / | tail -1)
+          mnt_free=$(df --output=avail -B1 /mnt 2>/dev/null | tail -1 || echo 0)
+          if [ "${mnt_free:-0}" -gt "$root_free" ]; then
+            sudo mkdir -p /mnt/bench && sudo chown "$USER" /mnt/bench && echo "DATA_DIR=/mnt/bench" >> "$GITHUB_ENV"
+          else
+            mkdir -p "$RUNNER_TEMP/bench" && echo "DATA_DIR=$RUNNER_TEMP/bench" >> "$GITHUB_ENV"
+          fi
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install .
+
+      - name: Runner spec
+        run: |
+          mkdir -p build
+          {
+            echo "image: ${ImageOS:-unknown} ${ImageVersion:-}"
+            echo "cpus: $(nproc)"
+            free -h
+            df -h "$DATA_DIR"
+            java -version 2>&1
+          } | tee build/runner.txt
+
+      - name: Download GH Archive range
+        run: |
+          args=(--start "$START_DATE" --days "$DAYS" --out "$DATA_DIR/raw" --workers 8)
+          if [ -n "$HOURS" ]; then args+=(--hours "$HOURS"); fi
+          gh-events download "${args[@]}"
+          cp "$DATA_DIR/raw/manifest.json" build/manifest.json
+
+      - name: Pipeline (bronze, silver, gold, data-quality gates)
+        run: |
+          gh-events pipeline --raw "$DATA_DIR/raw" --lake "$DATA_DIR/lake" --report build/pipeline.json \
+            --driver-memory "$DRIVER_MEMORY" --local-dir "$DATA_DIR/spark-tmp"
+          du -sh "$DATA_DIR"/raw "$DATA_DIR"/lake/* | tee build/disk.txt
+
+      - name: Drop raw files to make room for the experiment copies
+        run: rm -rf "$DATA_DIR/raw" "$DATA_DIR/spark-tmp" && df -h "$DATA_DIR"
+
+      - name: Experiments (skew, broadcast, small files, pruning)
+        run: |
+          gh-events experiments --lake "$DATA_DIR/lake" --report build/experiments.json \
+            --repeats "$REPEATS" --driver-memory "$DRIVER_MEMORY" --local-dir "$DATA_DIR/spark-tmp"
+
+      - name: Render results
+        if: always()
+        run: |
+          gh-events render --pipeline build/pipeline.json --experiments build/experiments.json --out build/RESULTS.md || true
+          cat build/RESULTS.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload metrics
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: benchmark-${{ github.run_id }}
+          path: build/
+          if-no-files-found: warn

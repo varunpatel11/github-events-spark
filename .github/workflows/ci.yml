@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  JAVA_VERSION: "17"
+
+jobs:
+  lint-and-unit:
+    name: ruff + unit tests (no JVM)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -m "not spark"
+
+  spark-sample:
+    name: Spark tests + pipeline and experiments on the committed sample
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: Spark tests (local[2])
+        run: pytest -m spark -v
+      - name: Pipeline on the sample, reconciled against its manifest
+        run: gh-events pipeline --raw sample/gharchive --lake build/lake --report build/sample-pipeline.json --driver-memory 2g
+      - name: Experiments on the sample (correctness only; numbers on 2,000 rows mean nothing)
+        run: >-
+          gh-events experiments --lake build/lake --report build/sample-experiments.json
+          --partitions 8 --top-repos 50 --target-file-mb 1 --repeats 1 --driver-memory 2g
+      - name: Render report
+        run: gh-events render --pipeline build/sample-pipeline.json --experiments build/sample-experiments.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload sample reports
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: sample-reports
+          path: build/*.json
+          if-no-files-found: ignore
