@@ -55,11 +55,17 @@ def summarise_sql(executions: list[dict]) -> dict:
     """Pull join strategies and scan metrics out of `/sql?details=true` entries."""
     joins: list[str] = []
     scans: list[dict] = []
+    skew: dict[str, float] = {}
     for execution in executions:
         for node in execution.get("nodes", []):
             name = node.get("nodeName", "")
             if name in _JOIN_NODES:
                 joins.append(name)
+            # AQEShuffleRead reports how many skewed partitions it split, and into how many reads.
+            for metric in node.get("metrics", []):
+                if "skew" in metric["name"]:
+                    value = parse_metric_value(metric["value"]) or 0.0
+                    skew[metric["name"]] = skew.get(metric["name"], 0.0) + value
             if name.startswith("Scan "):
                 metrics = {m["name"]: parse_metric_value(m["value"]) for m in node.get("metrics", [])}
                 scans.append({"node": name, **{k: metrics.get(k) for k in _SCAN_METRICS if k in metrics}})
@@ -68,6 +74,7 @@ def summarise_sql(executions: list[dict]) -> dict:
         "files_read": _sum(scans, "number of files read"),
         "bytes_read": _sum(scans, "size of files read"),
         "partitions_read": _sum(scans, "number of partitions read"),
+        "aqe_skew": skew,
         "scans": scans,
     }
 

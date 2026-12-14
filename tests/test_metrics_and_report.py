@@ -31,6 +31,13 @@ def test_summarise_sql_finds_join_and_scan_metrics():
             "nodes": [
                 {"nodeName": "BroadcastHashJoin", "metrics": []},
                 {
+                    "nodeName": "AQEShuffleRead",
+                    "metrics": [
+                        {"name": "number of skewed partitions", "value": "1"},
+                        {"name": "number of skewed partition splits", "value": "9"},
+                    ],
+                },
+                {
                     "nodeName": "Scan parquet ",
                     "metrics": [
                         {"name": "number of files read", "value": "3"},
@@ -47,6 +54,7 @@ def test_summarise_sql_finds_join_and_scan_metrics():
     assert summary["files_read"] == 5
     assert summary["bytes_read"] == 2 * 1024**2
     assert summary["partitions_read"] == 1
+    assert summary["aqe_skew"] == {"number of skewed partitions": 1.0, "number of skewed partition splits": 9.0}
 
 
 def test_stage_summary_picks_heaviest_shuffle_stage_and_skew_ratio():

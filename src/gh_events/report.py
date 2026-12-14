@@ -89,12 +89,20 @@ def render_experiments(exp: dict) -> str:
         prof = sj["profile"]
         top = prof["top_keys"][0] if prof["top_keys"] else {}
         for name, variant in sj["variants"].items():
-            stage = _stage(best_run(variant))
+            run = best_run(variant)
+            stage = _stage(run)
             wall = _s(variant["best_wall_s"])
+            skew = run.get("sql", {}).get("aqe_skew", {})
+            split = ""
+            if skew.get("number of skewed partitions"):
+                split = (
+                    f"; AQE split {_int(skew['number of skewed partitions'])} skewed partition(s) into "
+                    f"{_int(skew.get('number of skewed partition splits'))} reads"
+                )
             out.append(
                 f"| Skewed join | {name} | {wall} | join stage: {_int(stage.get('tasks'))} tasks, "
                 f"max task {_int(stage.get('task_ms_max'))} ms vs median {_int(stage.get('task_ms_p50'))} ms "
-                f"(x{stage.get('skew_ratio_max_over_p50')}) |"
+                f"(x{stage.get('skew_ratio_max_over_p50')}){split} |"
             )
         out.append(
             f"| | profile | | top key `{top.get('label')}` = {top.get('share_pct')}% of {_int(prof['rows'])} rows; "

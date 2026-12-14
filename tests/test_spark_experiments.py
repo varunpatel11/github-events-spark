@@ -52,3 +52,26 @@ def test_all_experiments_run_on_the_sample(spark, raw_dir, tmp_path):
     assert pp["partition_filter"]["runs"][0]["sql"]["files_read"] == 1
     assert pp["timestamp_filter"]["runs"][0]["sql"]["files_read"] > 1
     assert not lake.scratch.exists()
+
+
+def test_aqe_split_is_visible_in_collected_metrics(spark):
+    """AQE's skew split must show up in the SQL metrics the collector reads from the REST API."""
+    from pyspark.sql import functions as F
+
+    from gh_events.experiments import NO_BROADCAST, checksum, sql_conf
+    from gh_events.metrics import measured
+
+    fact = spark.range(200_000).select(F.when(F.col("id") % 10 < 8, 1).otherwise(F.col("id") % 1000).alias("k"))
+    dim = spark.range(1000).select(F.col("id").alias("k"), (F.col("id") * 2).alias("v"))
+    conf = {
+        **NO_BROADCAST,
+        "spark.sql.shuffle.partitions": "8",
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.adaptive.skewJoin.enabled": "true",
+        "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "2",
+        "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "1k",
+        "spark.sql.adaptive.advisoryPartitionSizeInBytes": "1k",
+    }
+    with sql_conf(spark, conf), measured(spark, "test:aqe_skew") as run:
+        assert checksum(fact.join(dim, "k"), "k", "v")[0] == 200_000
+    assert run["sql"]["aqe_skew"].get("number of skewed partitions", 0) >= 1
