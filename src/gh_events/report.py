@@ -69,6 +69,16 @@ def render_pipeline(pipeline: dict) -> str:
             f"| {name} | {_s(step['wall_s'])} | {_int(rows_for.get(name))} | {_int(output.get('files'))} | "
             f"{_mb(output.get('bytes'))} | {_mb(step.get('shuffle_write_bytes'))} |"
         )
+    bronze = steps.get("bronze_write")
+    cpus = pipeline.get("host", {}).get("cpus")
+    if ds and bronze and bronze.get("wall_s") and cpus:
+        rate = ds["uncompressed_bytes"] / 1e6 / bronze["wall_s"]
+        total = sum(s.get("wall_s", 0) for s in steps.values())
+        out += [
+            "",
+            f"Bronze parsed {rate:,.0f} MB/s of JSON ({rate / cpus:,.0f} MB/s per core). "
+            f"All pipeline steps including checks: {_s(total)}.",
+        ]
     checks = pipeline.get("checks", [])
     passed = sum(1 for c in checks if c["passed"])
     bc = pipeline.get("bronze_counts", {})

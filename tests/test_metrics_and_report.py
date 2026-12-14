@@ -132,3 +132,4 @@ def test_render_produces_tables_from_reports():
     assert "2/2 checks passed" in text
     assert "BroadcastHashJoin" in text
     assert "files read 1," in text
+    assert "Bronze parsed 83 MB/s of JSON (21 MB/s per core)" in text
