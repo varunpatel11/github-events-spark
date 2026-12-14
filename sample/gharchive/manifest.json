@@ -1,0 +1,27 @@
+{
+  "start": "2025-01-15",
+  "hours": 2,
+  "files": [
+    {
+      "file": "2025-01-15-12.json.gz",
+      "url": null,
+      "bytes": 372237,
+      "uncompressed_bytes": 3165377,
+      "records": 1000,
+      "seconds": 0.0
+    },
+    {
+      "file": "2025-01-15-13.json.gz",
+      "url": null,
+      "bytes": 310460,
+      "uncompressed_bytes": 2608030,
+      "records": 1000,
+      "seconds": 0.0
+    }
+  ],
+  "total_bytes": 682697,
+  "total_uncompressed_bytes": 5773407,
+  "total_records": 2000,
+  "download_seconds": 0.0,
+  "downloaded_files": 0
+}
