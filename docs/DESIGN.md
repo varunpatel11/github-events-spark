@@ -2,7 +2,7 @@
 
 Why the pipeline is shaped the way it is, what each tuning choice trades off, and what would change
 on a real cluster at 100x the volume. Measured numbers live in the README's Results section; this
-document quotes only the few it needs, from the same benchmark run (49290005072).
+document quotes only the few it needs, from the same benchmark run (49465818874).
 
 ## 1. Input and scope
 
@@ -43,7 +43,7 @@ about 19.7 GB of JSON (the benchmark's three days: 7.90 GB and 59.04 GB).
 - **Partitioned by source hour.** Re-running one hour file rewrites exactly one partition
   (`partitionOverwriteMode=dynamic`), so backfills are idempotent.
 - **Gzip is not splittable.** Each hour file is one task, so read parallelism is capped by the
-  number of files (24 a day). With 2 cores that is fine: the benchmark's bronze write ran 72
+  number of files (24 a day). With 4 cores that is fine: the benchmark's bronze write ran 72
   tasks. On a cluster with hundreds of cores, one day would leave most of them idle: you would
   read many days at once, or land the data in a splittable form first (the bronze Parquet is that
   form).
@@ -111,11 +111,11 @@ but not skewed aggregations, windows, or the preserved side of an outer join. Sa
 everywhere but needs to know the hot keys and multiplies the small side. For skewed
 aggregations, two-stage aggregation (aggregate by key and salt, then by key) is the same idea.
 
-**Why the wall-clock effect is small on 2 cores.** A stage cannot finish faster than its slowest
-task, nor faster than total work divided by cores. With 2 cores the second bound dominates unless
-one partition holds more than about half the work; the straggler is partly hidden behind other
-tasks. In the benchmark the baseline join stage's tasks ran 9,477 ms in total, about 4.7 s per
-core, while the slowest task took 1,428 ms, so splitting that task could not shorten the stage
+**Why the wall-clock effect is small on 4 cores.** A stage cannot finish faster than its slowest
+task, nor faster than total work divided by cores. With 4 cores the second bound dominates unless
+one partition holds more than about a quarter of the work; the straggler is partly hidden behind
+other tasks. In the benchmark the baseline join stage's tasks ran 8,068 ms in total, about 2.0 s
+per core, while the slowest task took 1,227 ms, so splitting that task could not shorten the stage
 much. With 400 cores the first bound dominates and the straggler is the stage time. So the
 reported max/median task ratio is the more portable number; the wall-clock change is specific to
 this runner.
@@ -185,5 +185,5 @@ measured here is in the README; the shape of the changes:
   up the whole stage, so AQE skew handling (with its default thresholds) and salting for skewed
   aggregations stop being optional.
 - **Cost.** The README turns this run's pipeline time into vCPU-hours for the 100x volume (about
-  12 a day, by linear scaling); on spot capacity that is a small daily bill compared to keeping a
+  10 a day, by linear scaling); on spot capacity that is a small daily bill compared to keeping a
   cluster up, so the default is a job cluster per run that terminates when done.
