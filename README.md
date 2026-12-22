@@ -47,7 +47,7 @@ Design choices and trade-offs, and what changes at 100x on Databricks or EMR:
 ## Results
 
 From [benchmark run 49465818874](https://github.com/varunpatel11/github-events-spark/actions/runs/49465818874)
-(`start_date=2025-01-14`, `days=3`, `repeats=3`), run on the current main code (commit `cae9c5a`).
+(`start_date=2025-01-14`, `days=3`, `repeats=3`), run on commit `cae9c5a`. Raw outputs are committed under [`results/49465818874/`](results/49465818874/) (`pipeline.json`, `experiments.json`, `manifest.json`, `runner.txt`, `disk.txt`, `RESULTS.md`) so the numbers stay publicly verifiable after the workflow artifact expires.
 The tables below are `gh-events render` output for that run's `pipeline.json` and
 `experiments.json`. "Best wall time" is the fastest of 3 runs.
 

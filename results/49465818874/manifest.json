@@ -1,0 +1,587 @@
+{
+  "start": "2025-01-14",
+  "hours": 72,
+  "files": [
+    {
+      "file": "2025-01-14-0.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-0.json.gz",
+      "bytes": 77986874,
+      "uncompressed_bytes": 570563122,
+      "records": 168141,
+      "seconds": 37.91
+    },
+    {
+      "file": "2025-01-14-1.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-1.json.gz",
+      "bytes": 97590108,
+      "uncompressed_bytes": 727746840,
+      "records": 212141,
+      "seconds": 46.21
+    },
+    {
+      "file": "2025-01-14-2.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-2.json.gz",
+      "bytes": 88568543,
+      "uncompressed_bytes": 647816854,
+      "records": 184622,
+      "seconds": 41.83
+    },
+    {
+      "file": "2025-01-14-3.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-3.json.gz",
+      "bytes": 82380577,
+      "uncompressed_bytes": 603887402,
+      "records": 193695,
+      "seconds": 39.75
+    },
+    {
+      "file": "2025-01-14-4.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-4.json.gz",
+      "bytes": 73790556,
+      "uncompressed_bytes": 540361488,
+      "records": 171325,
+      "seconds": 36.12
+    },
+    {
+      "file": "2025-01-14-5.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-5.json.gz",
+      "bytes": 77556290,
+      "uncompressed_bytes": 561593962,
+      "records": 178772,
+      "seconds": 38.23
+    },
+    {
+      "file": "2025-01-14-6.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-6.json.gz",
+      "bytes": 87076350,
+      "uncompressed_bytes": 635586077,
+      "records": 200891,
+      "seconds": 41.78
+    },
+    {
+      "file": "2025-01-14-7.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-7.json.gz",
+      "bytes": 97517075,
+      "uncompressed_bytes": 729578769,
+      "records": 206049,
+      "seconds": 47.06
+    },
+    {
+      "file": "2025-01-14-8.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-8.json.gz",
+      "bytes": 115371589,
+      "uncompressed_bytes": 854254651,
+      "records": 223741,
+      "seconds": 57.74
+    },
+    {
+      "file": "2025-01-14-9.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-9.json.gz",
+      "bytes": 126671676,
+      "uncompressed_bytes": 948101506,
+      "records": 241948,
+      "seconds": 62.26
+    },
+    {
+      "file": "2025-01-14-10.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-10.json.gz",
+      "bytes": 125482552,
+      "uncompressed_bytes": 946706519,
+      "records": 238653,
+      "seconds": 63.53
+    },
+    {
+      "file": "2025-01-14-11.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-11.json.gz",
+      "bytes": 118254029,
+      "uncompressed_bytes": 882447883,
+      "records": 245786,
+      "seconds": 57.4
+    },
+    {
+      "file": "2025-01-14-12.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-12.json.gz",
+      "bytes": 119751329,
+      "uncompressed_bytes": 890456468,
+      "records": 297542,
+      "seconds": 58.83
+    },
+    {
+      "file": "2025-01-14-13.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-13.json.gz",
+      "bytes": 128507713,
+      "uncompressed_bytes": 959877620,
+      "records": 290370,
+      "seconds": 63.6
+    },
+    {
+      "file": "2025-01-14-14.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-14.json.gz",
+      "bytes": 138184826,
+      "uncompressed_bytes": 1036895142,
+      "records": 284102,
+      "seconds": 68.44
+    },
+    {
+      "file": "2025-01-14-15.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-15.json.gz",
+      "bytes": 140117765,
+      "uncompressed_bytes": 1056225484,
+      "records": 285788,
+      "seconds": 69.25
+    },
+    {
+      "file": "2025-01-14-16.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-16.json.gz",
+      "bytes": 140346807,
+      "uncompressed_bytes": 1052953243,
+      "records": 273296,
+      "seconds": 67.1
+    },
+    {
+      "file": "2025-01-14-17.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-17.json.gz",
+      "bytes": 126055863,
+      "uncompressed_bytes": 949779855,
+      "records": 246083,
+      "seconds": 61.22
+    },
+    {
+      "file": "2025-01-14-18.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-18.json.gz",
+      "bytes": 132395941,
+      "uncompressed_bytes": 963141764,
+      "records": 269568,
+      "seconds": 64.89
+    },
+    {
+      "file": "2025-01-14-19.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-19.json.gz",
+      "bytes": 119430830,
+      "uncompressed_bytes": 893315568,
+      "records": 247804,
+      "seconds": 59.22
+    },
+    {
+      "file": "2025-01-14-20.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-20.json.gz",
+      "bytes": 113677169,
+      "uncompressed_bytes": 846105304,
+      "records": 242753,
+      "seconds": 56.69
+    },
+    {
+      "file": "2025-01-14-21.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-21.json.gz",
+      "bytes": 114918885,
+      "uncompressed_bytes": 849967913,
+      "records": 239638,
+      "seconds": 56.42
+    },
+    {
+      "file": "2025-01-14-22.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-22.json.gz",
+      "bytes": 109618614,
+      "uncompressed_bytes": 812079787,
+      "records": 225370,
+      "seconds": 54.24
+    },
+    {
+      "file": "2025-01-14-23.json.gz",
+      "url": "https://data.gharchive.org/2025-01-14-23.json.gz",
+      "bytes": 101277921,
+      "uncompressed_bytes": 734779754,
+      "records": 212022,
+      "seconds": 49.65
+    },
+    {
+      "file": "2025-01-15-0.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-0.json.gz",
+      "bytes": 95003837,
+      "uncompressed_bytes": 707622059,
+      "records": 199440,
+      "seconds": 44.86
+    },
+    {
+      "file": "2025-01-15-1.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-1.json.gz",
+      "bytes": 93976891,
+      "uncompressed_bytes": 682101566,
+      "records": 210620,
+      "seconds": 45.68
+    },
+    {
+      "file": "2025-01-15-2.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-2.json.gz",
+      "bytes": 84808853,
+      "uncompressed_bytes": 626084413,
+      "records": 185346,
+      "seconds": 41.7
+    },
+    {
+      "file": "2025-01-15-3.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-3.json.gz",
+      "bytes": 80638876,
+      "uncompressed_bytes": 584876413,
+      "records": 192259,
+      "seconds": 39.34
+    },
+    {
+      "file": "2025-01-15-4.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-4.json.gz",
+      "bytes": 77110247,
+      "uncompressed_bytes": 583985322,
+      "records": 178509,
+      "seconds": 37.92
+    },
+    {
+      "file": "2025-01-15-5.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-5.json.gz",
+      "bytes": 85748855,
+      "uncompressed_bytes": 647190628,
+      "records": 185917,
+      "seconds": 42.14
+    },
+    {
+      "file": "2025-01-15-6.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-6.json.gz",
+      "bytes": 95741156,
+      "uncompressed_bytes": 702419600,
+      "records": 212927,
+      "seconds": 47.04
+    },
+    {
+      "file": "2025-01-15-7.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-7.json.gz",
+      "bytes": 99088615,
+      "uncompressed_bytes": 744130458,
+      "records": 209276,
+      "seconds": 50.3
+    },
+    {
+      "file": "2025-01-15-8.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-8.json.gz",
+      "bytes": 115288400,
+      "uncompressed_bytes": 863766625,
+      "records": 225913,
+      "seconds": 58.11
+    },
+    {
+      "file": "2025-01-15-9.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-9.json.gz",
+      "bytes": 124430115,
+      "uncompressed_bytes": 944983975,
+      "records": 241888,
+      "seconds": 61.86
+    },
+    {
+      "file": "2025-01-15-10.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-10.json.gz",
+      "bytes": 125257951,
+      "uncompressed_bytes": 963777178,
+      "records": 238383,
+      "seconds": 62.2
+    },
+    {
+      "file": "2025-01-15-11.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-11.json.gz",
+      "bytes": 112783179,
+      "uncompressed_bytes": 860723184,
+      "records": 224818,
+      "seconds": 56.98
+    },
+    {
+      "file": "2025-01-15-12.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-12.json.gz",
+      "bytes": 120295429,
+      "uncompressed_bytes": 910917094,
+      "records": 270553,
+      "seconds": 59.37
+    },
+    {
+      "file": "2025-01-15-13.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-13.json.gz",
+      "bytes": 128560604,
+      "uncompressed_bytes": 974724091,
+      "records": 258798,
+      "seconds": 63.95
+    },
+    {
+      "file": "2025-01-15-14.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-14.json.gz",
+      "bytes": 136083301,
+      "uncompressed_bytes": 1039410676,
+      "records": 251755,
+      "seconds": 69.23
+    },
+    {
+      "file": "2025-01-15-15.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-15.json.gz",
+      "bytes": 134012346,
+      "uncompressed_bytes": 1016709715,
+      "records": 260318,
+      "seconds": 67.52
+    },
+    {
+      "file": "2025-01-15-16.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-16.json.gz",
+      "bytes": 134237397,
+      "uncompressed_bytes": 1025172566,
+      "records": 250826,
+      "seconds": 66.56
+    },
+    {
+      "file": "2025-01-15-17.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-17.json.gz",
+      "bytes": 124987720,
+      "uncompressed_bytes": 945724265,
+      "records": 238378,
+      "seconds": 62.71
+    },
+    {
+      "file": "2025-01-15-18.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-18.json.gz",
+      "bytes": 115325619,
+      "uncompressed_bytes": 864674541,
+      "records": 243183,
+      "seconds": 57.98
+    },
+    {
+      "file": "2025-01-15-19.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-19.json.gz",
+      "bytes": 116219390,
+      "uncompressed_bytes": 878198985,
+      "records": 218943,
+      "seconds": 57.15
+    },
+    {
+      "file": "2025-01-15-20.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-20.json.gz",
+      "bytes": 109363924,
+      "uncompressed_bytes": 826775841,
+      "records": 217275,
+      "seconds": 54.96
+    },
+    {
+      "file": "2025-01-15-21.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-21.json.gz",
+      "bytes": 112278054,
+      "uncompressed_bytes": 837377772,
+      "records": 216802,
+      "seconds": 54.11
+    },
+    {
+      "file": "2025-01-15-22.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-22.json.gz",
+      "bytes": 100214527,
+      "uncompressed_bytes": 740118845,
+      "records": 194196,
+      "seconds": 48.21
+    },
+    {
+      "file": "2025-01-15-23.json.gz",
+      "url": "https://data.gharchive.org/2025-01-15-23.json.gz",
+      "bytes": 96961737,
+      "uncompressed_bytes": 699507004,
+      "records": 181284,
+      "seconds": 47.02
+    },
+    {
+      "file": "2025-01-16-0.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-0.json.gz",
+      "bytes": 94736350,
+      "uncompressed_bytes": 709576706,
+      "records": 201931,
+      "seconds": 46.84
+    },
+    {
+      "file": "2025-01-16-1.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-1.json.gz",
+      "bytes": 92405118,
+      "uncompressed_bytes": 672249898,
+      "records": 215061,
+      "seconds": 44.6
+    },
+    {
+      "file": "2025-01-16-2.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-2.json.gz",
+      "bytes": 83754406,
+      "uncompressed_bytes": 616815193,
+      "records": 186233,
+      "seconds": 41.7
+    },
+    {
+      "file": "2025-01-16-3.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-3.json.gz",
+      "bytes": 82371872,
+      "uncompressed_bytes": 604348811,
+      "records": 200562,
+      "seconds": 39.99
+    },
+    {
+      "file": "2025-01-16-4.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-4.json.gz",
+      "bytes": 77437694,
+      "uncompressed_bytes": 581041396,
+      "records": 184663,
+      "seconds": 38.47
+    },
+    {
+      "file": "2025-01-16-5.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-5.json.gz",
+      "bytes": 84489119,
+      "uncompressed_bytes": 631860621,
+      "records": 188160,
+      "seconds": 42.14
+    },
+    {
+      "file": "2025-01-16-6.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-6.json.gz",
+      "bytes": 94511830,
+      "uncompressed_bytes": 700393734,
+      "records": 213467,
+      "seconds": 46.76
+    },
+    {
+      "file": "2025-01-16-7.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-7.json.gz",
+      "bytes": 96524958,
+      "uncompressed_bytes": 730225023,
+      "records": 210298,
+      "seconds": 47.76
+    },
+    {
+      "file": "2025-01-16-8.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-8.json.gz",
+      "bytes": 118040581,
+      "uncompressed_bytes": 889732457,
+      "records": 229483,
+      "seconds": 58.06
+    },
+    {
+      "file": "2025-01-16-9.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-9.json.gz",
+      "bytes": 125424591,
+      "uncompressed_bytes": 947913383,
+      "records": 242452,
+      "seconds": 62.37
+    },
+    {
+      "file": "2025-01-16-10.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-10.json.gz",
+      "bytes": 120221454,
+      "uncompressed_bytes": 911482038,
+      "records": 234252,
+      "seconds": 61.42
+    },
+    {
+      "file": "2025-01-16-11.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-11.json.gz",
+      "bytes": 115761044,
+      "uncompressed_bytes": 876513174,
+      "records": 227571,
+      "seconds": 57.91
+    },
+    {
+      "file": "2025-01-16-12.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-12.json.gz",
+      "bytes": 122242942,
+      "uncompressed_bytes": 918814540,
+      "records": 276712,
+      "seconds": 61.07
+    },
+    {
+      "file": "2025-01-16-13.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-13.json.gz",
+      "bytes": 125860613,
+      "uncompressed_bytes": 952001168,
+      "records": 260574,
+      "seconds": 62.04
+    },
+    {
+      "file": "2025-01-16-14.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-14.json.gz",
+      "bytes": 135754091,
+      "uncompressed_bytes": 1031899025,
+      "records": 254197,
+      "seconds": 68.07
+    },
+    {
+      "file": "2025-01-16-15.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-15.json.gz",
+      "bytes": 134888461,
+      "uncompressed_bytes": 1018365311,
+      "records": 256401,
+      "seconds": 65.52
+    },
+    {
+      "file": "2025-01-16-16.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-16.json.gz",
+      "bytes": 136463978,
+      "uncompressed_bytes": 1031995201,
+      "records": 250045,
+      "seconds": 65.66
+    },
+    {
+      "file": "2025-01-16-17.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-17.json.gz",
+      "bytes": 133467835,
+      "uncompressed_bytes": 1004087512,
+      "records": 243337,
+      "seconds": 63.09
+    },
+    {
+      "file": "2025-01-16-18.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-18.json.gz",
+      "bytes": 120453207,
+      "uncompressed_bytes": 891434176,
+      "records": 245790,
+      "seconds": 59.8
+    },
+    {
+      "file": "2025-01-16-19.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-19.json.gz",
+      "bytes": 111851908,
+      "uncompressed_bytes": 838697753,
+      "records": 218895,
+      "seconds": 56.49
+    },
+    {
+      "file": "2025-01-16-20.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-20.json.gz",
+      "bytes": 111145536,
+      "uncompressed_bytes": 837338734,
+      "records": 219908,
+      "seconds": 55.92
+    },
+    {
+      "file": "2025-01-16-21.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-21.json.gz",
+      "bytes": 114996561,
+      "uncompressed_bytes": 861111130,
+      "records": 220691,
+      "seconds": 55.5
+    },
+    {
+      "file": "2025-01-16-22.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-22.json.gz",
+      "bytes": 98816070,
+      "uncompressed_bytes": 734050235,
+      "records": 195221,
+      "seconds": 42.47
+    },
+    {
+      "file": "2025-01-16-23.json.gz",
+      "url": "https://data.gharchive.org/2025-01-16-23.json.gz",
+      "bytes": 93361268,
+      "uncompressed_bytes": 683542108,
+      "records": 184192,
+      "seconds": 40.57
+    }
+  ],
+  "total_bytes": 7895928392,
+  "total_uncompressed_bytes": 59040685118,
+  "total_records": 16247803,
+  "download_seconds": 487.9,
+  "downloaded_files": 72
+}

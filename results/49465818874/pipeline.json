@@ -1,0 +1,1356 @@
+{
+  "kind": "pipeline",
+  "host": {
+    "cpus": 4,
+    "memory_gb": 15.6,
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "github_run_id": "49465818874",
+    "github_sha": "cae9c5a5e48f39bf16171750e034bb66837e9f77",
+    "runner": "GitHub Actions 1000000044",
+    "runner_os_image": "ubuntu26",
+    "runner_image_version": "20261129.15.1"
+  },
+  "spark": {
+    "spark_version": "4.1.4",
+    "java_version": "17.0.21.1",
+    "master": "local[*]",
+    "default_parallelism": 4,
+    "driver_memory": "10g",
+    "shuffle_partitions": 200
+  },
+  "steps": {
+    "bronze_write": {
+      "label": "bronze_write",
+      "wall_s": 146.799,
+      "jobs": 1,
+      "stages": 1,
+      "tasks": 72,
+      "executor_run_ms": 575941,
+      "input_bytes": 7895928392,
+      "output_bytes": 591401644,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 0,
+      "spill_disk_bytes": 0,
+      "per_stage": [
+        {
+          "stage_id": 0,
+          "name": "parquet at NativeMethodAccessorImpl.java:0",
+          "tasks": 72,
+          "executor_run_ms": 575941,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 7888.0,
+          "task_ms_p90": 10031.0,
+          "task_ms_max": 14484.0,
+          "skew_ratio_max_over_p50": 1.84
+        }
+      ],
+      "sql": {
+        "join_operators": [],
+        "files_read": 72.0,
+        "bytes_read": 7945689497.6,
+        "partitions_read": null,
+        "aqe_skew": {},
+        "scans": [
+          {
+            "node": "Scan json",
+            "number of files read": 72.0,
+            "size of files read": 7945689497.6,
+            "number of output rows": 16247803.0
+          }
+        ]
+      },
+      "output": {
+        "files": 72,
+        "bytes": 591401644,
+        "partitions": 72,
+        "avg_file_mb": 8.214,
+        "median_file_mb": 8.243,
+        "max_file_mb": 10.388,
+        "files_under_1mb": 0
+      }
+    },
+    "bronze_counts": {
+      "label": "bronze_counts",
+      "wall_s": 14.289,
+      "jobs": 3,
+      "stages": 3,
+      "tasks": 13,
+      "executor_run_ms": 46867,
+      "input_bytes": 998844,
+      "output_bytes": 0,
+      "shuffle_read_bytes": 98159040,
+      "shuffle_write_bytes": 98159040,
+      "spill_disk_bytes": 0,
+      "heaviest_shuffle_stage": {
+        "stage_id": 4,
+        "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+        "tasks": 5,
+        "executor_run_ms": 16913,
+        "shuffle_read_bytes": 98158690,
+        "shuffle_write_bytes": 350,
+        "task_ms_p50": 4490.0,
+        "task_ms_p90": 4952.0,
+        "task_ms_max": 4952.0,
+        "skew_ratio_max_over_p50": 1.1
+      },
+      "per_stage": [
+        {
+          "stage_id": 2,
+          "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+          "tasks": 7,
+          "executor_run_ms": 29942,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 98158690,
+          "task_ms_p50": 5025.0,
+          "task_ms_p90": 5327.0,
+          "task_ms_max": 5327.0,
+          "skew_ratio_max_over_p50": 1.06
+        },
+        {
+          "stage_id": 4,
+          "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+          "tasks": 5,
+          "executor_run_ms": 16913,
+          "shuffle_read_bytes": 98158690,
+          "shuffle_write_bytes": 350,
+          "task_ms_p50": 4490.0,
+          "task_ms_p90": 4952.0,
+          "task_ms_max": 4952.0,
+          "skew_ratio_max_over_p50": 1.1
+        },
+        {
+          "stage_id": 7,
+          "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+          "tasks": 1,
+          "executor_run_ms": 12,
+          "shuffle_read_bytes": 350,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 12.0,
+          "task_ms_p90": 12.0,
+          "task_ms_max": 12.0,
+          "skew_ratio_max_over_p50": 1.0
+        }
+      ],
+      "sql": {
+        "join_operators": [],
+        "files_read": 72.0,
+        "bytes_read": 591396864.0,
+        "partitions_read": 72.0,
+        "aqe_skew": {},
+        "scans": [
+          {
+            "node": "Scan parquet",
+            "number of files read": 72.0,
+            "size of files read": 591396864.0,
+            "number of partitions read": 72.0,
+            "number of output rows": 16247803.0
+          }
+        ]
+      }
+    },
+    "silver_write": {
+      "label": "silver_write",
+      "wall_s": 72.36,
+      "jobs": 7,
+      "stages": 7,
+      "tasks": 90,
+      "executor_run_ms": 279203,
+      "input_bytes": 8265240,
+      "output_bytes": 537032872,
+      "shuffle_read_bytes": 3912601156,
+      "shuffle_write_bytes": 3912601156,
+      "spill_disk_bytes": 0,
+      "heaviest_shuffle_stage": {
+        "stage_id": 23,
+        "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+        "tasks": 37,
+        "executor_run_ms": 93102,
+        "shuffle_read_bytes": 1801914227,
+        "shuffle_write_bytes": 0,
+        "task_ms_p50": 2596.0,
+        "task_ms_p90": 3181.0,
+        "task_ms_max": 3505.0,
+        "skew_ratio_max_over_p50": 1.35
+      },
+      "per_stage": [
+        {
+          "stage_id": 8,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 7,
+          "executor_run_ms": 28257,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 286282070,
+          "task_ms_p50": 4063.0,
+          "task_ms_p90": 4618.0,
+          "task_ms_max": 4618.0,
+          "skew_ratio_max_over_p50": 1.14
+        },
+        {
+          "stage_id": 9,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 7,
+          "executor_run_ms": 62478,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 1748828113,
+          "task_ms_p50": 9305.0,
+          "task_ms_p90": 10220.0,
+          "task_ms_max": 10220.0,
+          "skew_ratio_max_over_p50": 1.1
+        },
+        {
+          "stage_id": 11,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 5,
+          "executor_run_ms": 25305,
+          "shuffle_read_bytes": 286282070,
+          "shuffle_write_bytes": 75555670,
+          "task_ms_p50": 5396.0,
+          "task_ms_p90": 6051.0,
+          "task_ms_max": 6051.0,
+          "skew_ratio_max_over_p50": 1.12
+        },
+        {
+          "stage_id": 14,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 4,
+          "executor_run_ms": 4120,
+          "shuffle_read_bytes": 75555670,
+          "shuffle_write_bytes": 21076,
+          "task_ms_p50": 1033.0,
+          "task_ms_p90": 1036.0,
+          "task_ms_max": 1036.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 18,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 19,
+          "shuffle_read_bytes": 21076,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 19.0,
+          "task_ms_p90": 19.0,
+          "task_ms_max": 19.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 20,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 29,
+          "executor_run_ms": 65922,
+          "shuffle_read_bytes": 1748828113,
+          "shuffle_write_bytes": 1801914227,
+          "task_ms_p50": 2249.0,
+          "task_ms_p90": 2795.0,
+          "task_ms_max": 3026.0,
+          "skew_ratio_max_over_p50": 1.35
+        },
+        {
+          "stage_id": 23,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 37,
+          "executor_run_ms": 93102,
+          "shuffle_read_bytes": 1801914227,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 2596.0,
+          "task_ms_p90": 3181.0,
+          "task_ms_max": 3505.0,
+          "skew_ratio_max_over_p50": 1.35
+        }
+      ],
+      "sql": {
+        "join_operators": [
+          "BroadcastHashJoin"
+        ],
+        "files_read": 144.0,
+        "bytes_read": 1182793728.0,
+        "partitions_read": 144.0,
+        "aqe_skew": {},
+        "scans": [
+          {
+            "node": "Scan parquet",
+            "number of files read": 72.0,
+            "size of files read": 591396864.0,
+            "number of partitions read": 72.0,
+            "number of output rows": 16247803.0
+          },
+          {
+            "node": "Scan parquet",
+            "number of files read": 72.0,
+            "size of files read": 591396864.0,
+            "number of partitions read": 72.0,
+            "number of output rows": 16247803.0
+          }
+        ]
+      },
+      "output": {
+        "files": 72,
+        "bytes": 537032872,
+        "partitions": 72,
+        "avg_file_mb": 7.459,
+        "median_file_mb": 7.335,
+        "max_file_mb": 9.9,
+        "files_under_1mb": 0
+      }
+    },
+    "silver_checks": {
+      "label": "silver_checks",
+      "wall_s": 8.512,
+      "jobs": 3,
+      "stages": 3,
+      "tasks": 12,
+      "executor_run_ms": 29736,
+      "input_bytes": 693880,
+      "output_bytes": 0,
+      "shuffle_read_bytes": 151364349,
+      "shuffle_write_bytes": 151364349,
+      "spill_disk_bytes": 0,
+      "heaviest_shuffle_stage": {
+        "stage_id": 27,
+        "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+        "tasks": 4,
+        "executor_run_ms": 13533,
+        "shuffle_read_bytes": 151364021,
+        "shuffle_write_bytes": 328,
+        "task_ms_p50": 3396.0,
+        "task_ms_p90": 3423.0,
+        "task_ms_max": 3423.0,
+        "skew_ratio_max_over_p50": 1.01
+      },
+      "per_stage": [
+        {
+          "stage_id": 25,
+          "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+          "tasks": 7,
+          "executor_run_ms": 16195,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 151364021,
+          "task_ms_p50": 2784.0,
+          "task_ms_p90": 3073.0,
+          "task_ms_max": 3073.0,
+          "skew_ratio_max_over_p50": 1.1
+        },
+        {
+          "stage_id": 27,
+          "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+          "tasks": 4,
+          "executor_run_ms": 13533,
+          "shuffle_read_bytes": 151364021,
+          "shuffle_write_bytes": 328,
+          "task_ms_p50": 3396.0,
+          "task_ms_p90": 3423.0,
+          "task_ms_max": 3423.0,
+          "skew_ratio_max_over_p50": 1.01
+        },
+        {
+          "stage_id": 30,
+          "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+          "tasks": 1,
+          "executor_run_ms": 8,
+          "shuffle_read_bytes": 328,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 8.0,
+          "task_ms_p90": 8.0,
+          "task_ms_max": 8.0,
+          "skew_ratio_max_over_p50": 1.0
+        }
+      ],
+      "sql": {
+        "join_operators": [],
+        "files_read": 72.0,
+        "bytes_read": 537080627.2,
+        "partitions_read": 72.0,
+        "aqe_skew": {},
+        "scans": [
+          {
+            "node": "Scan parquet",
+            "number of files read": 72.0,
+            "size of files read": 537080627.2,
+            "number of partitions read": 72.0,
+            "number of output rows": 16247790.0
+          }
+        ]
+      }
+    },
+    "gold_write": {
+      "label": "gold_write",
+      "wall_s": 29.709,
+      "jobs": 18,
+      "stages": 18,
+      "tasks": 65,
+      "executor_run_ms": 95810,
+      "input_bytes": 19475397,
+      "output_bytes": 38507,
+      "shuffle_read_bytes": 652010698,
+      "shuffle_write_bytes": 652010698,
+      "spill_disk_bytes": 0,
+      "heaviest_shuffle_stage": {
+        "stage_id": 53,
+        "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+        "tasks": 5,
+        "executor_run_ms": 12528,
+        "shuffle_read_bytes": 188916745,
+        "shuffle_write_bytes": 110634520,
+        "task_ms_p50": 3094.0,
+        "task_ms_p90": 3161.0,
+        "task_ms_max": 3161.0,
+        "skew_ratio_max_over_p50": 1.02
+      },
+      "per_stage": [
+        {
+          "stage_id": 31,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 7,
+          "executor_run_ms": 10207,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 98798199,
+          "task_ms_p50": 1718.0,
+          "task_ms_p90": 2018.0,
+          "task_ms_max": 2018.0,
+          "skew_ratio_max_over_p50": 1.17
+        },
+        {
+          "stage_id": 33,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 5,
+          "executor_run_ms": 4524,
+          "shuffle_read_bytes": 98798199,
+          "shuffle_write_bytes": 1125,
+          "task_ms_p50": 1117.0,
+          "task_ms_p90": 1130.0,
+          "task_ms_max": 1130.0,
+          "skew_ratio_max_over_p50": 1.01
+        },
+        {
+          "stage_id": 36,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 11,
+          "shuffle_read_bytes": 1125,
+          "shuffle_write_bytes": 144,
+          "task_ms_p50": 11.0,
+          "task_ms_p90": 11.0,
+          "task_ms_max": 11.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 40,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 71,
+          "shuffle_read_bytes": 144,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 71.0,
+          "task_ms_p90": 71.0,
+          "task_ms_max": 71.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 41,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 7,
+          "executor_run_ms": 2827,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 80255,
+          "task_ms_p50": 494.0,
+          "task_ms_p90": 522.0,
+          "task_ms_max": 522.0,
+          "skew_ratio_max_over_p50": 1.06
+        },
+        {
+          "stage_id": 43,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 17,
+          "shuffle_read_bytes": 80255,
+          "shuffle_write_bytes": 14843,
+          "task_ms_p50": 17.0,
+          "task_ms_p90": 17.0,
+          "task_ms_max": 17.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 46,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 64,
+          "shuffle_read_bytes": 14843,
+          "shuffle_write_bytes": 41781,
+          "task_ms_p50": 64.0,
+          "task_ms_p90": 64.0,
+          "task_ms_max": 64.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 50,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 42,
+          "shuffle_read_bytes": 41781,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 42.0,
+          "task_ms_p90": 42.0,
+          "task_ms_max": 42.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 51,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 7,
+          "executor_run_ms": 33992,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 188916745,
+          "task_ms_p50": 6101.0,
+          "task_ms_p90": 6684.0,
+          "task_ms_max": 6684.0,
+          "skew_ratio_max_over_p50": 1.1
+        },
+        {
+          "stage_id": 53,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 5,
+          "executor_run_ms": 12528,
+          "shuffle_read_bytes": 188916745,
+          "shuffle_write_bytes": 110634520,
+          "task_ms_p50": 3094.0,
+          "task_ms_p90": 3161.0,
+          "task_ms_max": 3161.0,
+          "skew_ratio_max_over_p50": 1.02
+        },
+        {
+          "stage_id": 56,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 5,
+          "executor_run_ms": 6486,
+          "shuffle_read_bytes": 110634520,
+          "shuffle_write_bytes": 94434720,
+          "task_ms_p50": 1616.0,
+          "task_ms_p90": 1625.0,
+          "task_ms_max": 1625.0,
+          "skew_ratio_max_over_p50": 1.01
+        },
+        {
+          "stage_id": 60,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 3,
+          "executor_run_ms": 6255,
+          "shuffle_read_bytes": 94434720,
+          "shuffle_write_bytes": 119762596,
+          "task_ms_p50": 2090.0,
+          "task_ms_p90": 2259.0,
+          "task_ms_max": 2259.0,
+          "skew_ratio_max_over_p50": 1.08
+        },
+        {
+          "stage_id": 65,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 1598,
+          "shuffle_read_bytes": 119762596,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 1598.0,
+          "task_ms_p90": 1598.0,
+          "task_ms_max": 1598.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 66,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 7,
+          "executor_run_ms": 5049,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 3311723,
+          "task_ms_p50": 780.0,
+          "task_ms_p90": 1181.0,
+          "task_ms_max": 1181.0,
+          "skew_ratio_max_over_p50": 1.51
+        },
+        {
+          "stage_id": 68,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 315,
+          "shuffle_read_bytes": 3311723,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 315.0,
+          "task_ms_p90": 315.0,
+          "task_ms_max": 315.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 69,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 7,
+          "executor_run_ms": 8154,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 36013135,
+          "task_ms_p50": 1513.0,
+          "task_ms_p90": 1620.0,
+          "task_ms_max": 1620.0,
+          "skew_ratio_max_over_p50": 1.07
+        },
+        {
+          "stage_id": 71,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 4,
+          "executor_run_ms": 3642,
+          "shuffle_read_bytes": 36013135,
+          "shuffle_write_bytes": 912,
+          "task_ms_p50": 911.0,
+          "task_ms_p90": 914.0,
+          "task_ms_max": 914.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 74,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 28,
+          "shuffle_read_bytes": 912,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 28.0,
+          "task_ms_p90": 28.0,
+          "task_ms_max": 28.0,
+          "skew_ratio_max_over_p50": 1.0
+        }
+      ],
+      "sql": {
+        "join_operators": [],
+        "files_read": 360.0,
+        "bytes_read": 2685403136.0,
+        "partitions_read": 360.0,
+        "aqe_skew": {},
+        "scans": [
+          {
+            "node": "Scan parquet",
+            "number of files read": 72.0,
+            "size of files read": 537080627.2,
+            "number of partitions read": 72.0,
+            "number of output rows": 16247790.0
+          },
+          {
+            "node": "Scan parquet",
+            "number of files read": 72.0,
+            "size of files read": 537080627.2,
+            "number of partitions read": 72.0,
+            "number of output rows": 16247790.0
+          },
+          {
+            "node": "Scan parquet",
+            "number of files read": 72.0,
+            "size of files read": 537080627.2,
+            "number of partitions read": 72.0,
+            "number of output rows": 16247790.0
+          },
+          {
+            "node": "Scan parquet",
+            "number of files read": 72.0,
+            "size of files read": 537080627.2,
+            "number of partitions read": 72.0,
+            "number of output rows": 16247790.0
+          },
+          {
+            "node": "Scan parquet",
+            "number of files read": 72.0,
+            "size of files read": 537080627.2,
+            "number of partitions read": 72.0,
+            "number of output rows": 16247790.0
+          }
+        ]
+      }
+    },
+    "gold_checks": {
+      "label": "gold_checks",
+      "wall_s": 0.705,
+      "jobs": 15,
+      "stages": 15,
+      "tasks": 21,
+      "executor_run_ms": 636,
+      "input_bytes": 1764848,
+      "output_bytes": 0,
+      "shuffle_read_bytes": 18783,
+      "shuffle_write_bytes": 18783,
+      "spill_disk_bytes": 0,
+      "heaviest_shuffle_stage": {
+        "stage_id": 91,
+        "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+        "tasks": 1,
+        "executor_run_ms": 7,
+        "shuffle_read_bytes": 18045,
+        "shuffle_write_bytes": 56,
+        "task_ms_p50": 7.0,
+        "task_ms_p90": 7.0,
+        "task_ms_max": 7.0,
+        "skew_ratio_max_over_p50": 1.0
+      },
+      "per_stage": [
+        {
+          "stage_id": 80,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 7,
+          "executor_run_ms": 525,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 413,
+          "task_ms_p50": 92.0,
+          "task_ms_p90": 109.0,
+          "task_ms_max": 109.0,
+          "skew_ratio_max_over_p50": 1.18
+        },
+        {
+          "stage_id": 82,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 4,
+          "shuffle_read_bytes": 413,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 4.0,
+          "task_ms_p90": 4.0,
+          "task_ms_max": 4.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 83,
+          "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+          "tasks": 1,
+          "executor_run_ms": 12,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 59,
+          "task_ms_p50": 12.0,
+          "task_ms_p90": 12.0,
+          "task_ms_max": 12.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 85,
+          "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+          "tasks": 1,
+          "executor_run_ms": 6,
+          "shuffle_read_bytes": 59,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 6.0,
+          "task_ms_p90": 6.0,
+          "task_ms_max": 6.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 86,
+          "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+          "tasks": 1,
+          "executor_run_ms": 2,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 59,
+          "task_ms_p50": 2.0,
+          "task_ms_p90": 2.0,
+          "task_ms_max": 2.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 88,
+          "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+          "tasks": 1,
+          "executor_run_ms": 0,
+          "shuffle_read_bytes": 59,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 0.0,
+          "task_ms_p90": 0.0,
+          "task_ms_max": 0.0,
+          "skew_ratio_max_over_p50": null
+        },
+        {
+          "stage_id": 89,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 49,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 18045,
+          "task_ms_p50": 49.0,
+          "task_ms_p90": 49.0,
+          "task_ms_max": 49.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 91,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 7,
+          "shuffle_read_bytes": 18045,
+          "shuffle_write_bytes": 56,
+          "task_ms_p50": 7.0,
+          "task_ms_p90": 7.0,
+          "task_ms_max": 7.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 94,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 4,
+          "shuffle_read_bytes": 56,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 4.0,
+          "task_ms_p90": 4.0,
+          "task_ms_max": 4.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 95,
+          "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+          "tasks": 1,
+          "executor_run_ms": 9,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 59,
+          "task_ms_p50": 9.0,
+          "task_ms_p90": 9.0,
+          "task_ms_max": 9.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 97,
+          "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+          "tasks": 1,
+          "executor_run_ms": 6,
+          "shuffle_read_bytes": 59,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 6.0,
+          "task_ms_p90": 6.0,
+          "task_ms_max": 6.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 98,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 4,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 46,
+          "task_ms_p50": 4.0,
+          "task_ms_p90": 4.0,
+          "task_ms_max": 4.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 100,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 4,
+          "shuffle_read_bytes": 46,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 4.0,
+          "task_ms_p90": 4.0,
+          "task_ms_max": 4.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 101,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 4,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 46,
+          "task_ms_p50": 4.0,
+          "task_ms_p90": 4.0,
+          "task_ms_max": 4.0,
+          "skew_ratio_max_over_p50": 1.0
+        },
+        {
+          "stage_id": 103,
+          "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+          "tasks": 1,
+          "executor_run_ms": 0,
+          "shuffle_read_bytes": 46,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 0.0,
+          "task_ms_p90": 0.0,
+          "task_ms_max": 0.0,
+          "skew_ratio_max_over_p50": null
+        }
+      ],
+      "sql": {
+        "join_operators": [],
+        "files_read": 78.0,
+        "bytes_read": 537153126.4000001,
+        "partitions_read": 72.0,
+        "aqe_skew": {},
+        "scans": [
+          {
+            "node": "Scan parquet",
+            "number of files read": 72.0,
+            "size of files read": 537080627.2,
+            "number of partitions read": 72.0,
+            "number of output rows": 16247790.0
+          },
+          {
+            "node": "Scan parquet",
+            "number of files read": 1.0,
+            "size of files read": 12800.0,
+            "number of output rows": 1080.0
+          },
+          {
+            "node": "Scan parquet",
+            "number of files read": 1.0,
+            "size of files read": 2355.2,
+            "number of output rows": 3.0
+          },
+          {
+            "node": "Scan parquet",
+            "number of files read": 1.0,
+            "size of files read": 18022.4,
+            "number of output rows": 536.0
+          },
+          {
+            "node": "Scan parquet",
+            "number of files read": 1.0,
+            "size of files read": 3276.8,
+            "number of output rows": 3.0
+          },
+          {
+            "node": "Scan parquet",
+            "number of files read": 1.0,
+            "size of files read": 18022.4,
+            "number of output rows": 536.0
+          },
+          {
+            "node": "Scan parquet",
+            "number of files read": 1.0,
+            "size of files read": 18022.4,
+            "number of output rows": 536.0
+          }
+        ]
+      }
+    },
+    "drift_probe": {
+      "label": "drift_probe",
+      "wall_s": 1.493,
+      "jobs": 1,
+      "stages": 1,
+      "tasks": 1,
+      "executor_run_ms": 1372,
+      "input_bytes": 77986874,
+      "output_bytes": 0,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 0,
+      "spill_disk_bytes": 0,
+      "per_stage": [
+        {
+          "stage_id": 126,
+          "name": "json at NativeMethodAccessorImpl.java:0",
+          "tasks": 1,
+          "executor_run_ms": 1372,
+          "shuffle_read_bytes": 0,
+          "shuffle_write_bytes": 0,
+          "task_ms_p50": 1372.0,
+          "task_ms_p90": 1372.0,
+          "task_ms_max": 1372.0,
+          "skew_ratio_max_over_p50": 1.0
+        }
+      ],
+      "sql": {
+        "join_operators": [],
+        "files_read": null,
+        "bytes_read": null,
+        "partitions_read": null,
+        "aqe_skew": {},
+        "scans": []
+      }
+    }
+  },
+  "dataset": {
+    "start": "2025-01-14",
+    "hours": 72,
+    "files": 72,
+    "compressed_bytes": 7895928392,
+    "uncompressed_bytes": 59040685118,
+    "source_records": 16247803,
+    "download_seconds": 487.9
+  },
+  "bronze_counts": {
+    "rows": 16247803,
+    "corrupt_rows": 0,
+    "rejected_rows": 0,
+    "accepted_rows": 16247803,
+    "accepted_distinct_ids": 16247790,
+    "source_files": 72,
+    "duplicate_rows": 13
+  },
+  "row_counts": {
+    "bronze": 16247803,
+    "silver": 16247790,
+    "silver_humans": 10706180,
+    "gold.daily_activity": 3,
+    "gold.hourly_activity": 1080,
+    "gold.top_repos": 536,
+    "gold.pr_merge_latency": 3,
+    "gold.push_to_pr_funnel": 3
+  },
+  "gold_preview": {
+    "daily_activity": [
+      {
+        "event_date": "2025-01-14",
+        "events": 3488711,
+        "active_actors": 699068,
+        "active_repos": 783093,
+        "events_per_actor": 4.99,
+        "active_actors_prev_day": null,
+        "active_actors_dod_pct": null
+      },
+      {
+        "event_date": "2025-01-15",
+        "events": 3595144,
+        "active_actors": 713587,
+        "active_repos": 798981,
+        "events_per_actor": 5.04,
+        "active_actors_prev_day": 699068,
+        "active_actors_dod_pct": 2.08
+      },
+      {
+        "event_date": "2025-01-16",
+        "events": 3622325,
+        "active_actors": 713786,
+        "active_repos": 795504,
+        "events_per_actor": 5.07,
+        "active_actors_prev_day": 713587,
+        "active_actors_dod_pct": 0.03
+      }
+    ],
+    "pr_merge_latency": [
+      {
+        "event_date": "2025-01-14",
+        "merged_prs": 105366,
+        "p50_hours": 0.325,
+        "p90_hours": 137.26,
+        "p99_hours": 2524.0,
+        "merged_within_1h": 59615,
+        "merged_1h_to_1d": 24220,
+        "merged_1d_to_7d": 12570,
+        "merged_after_7d": 8961,
+        "negative_latency": 0
+      },
+      {
+        "event_date": "2025-01-15",
+        "merged_prs": 104944,
+        "p50_hours": 0.251,
+        "p90_hours": 135.21,
+        "p99_hours": 2482.3,
+        "merged_within_1h": 61187,
+        "merged_1h_to_1d": 22396,
+        "merged_1d_to_7d": 12485,
+        "merged_after_7d": 8876,
+        "negative_latency": 0
+      },
+      {
+        "event_date": "2025-01-16",
+        "merged_prs": 104352,
+        "p50_hours": 0.221,
+        "p90_hours": 97.19,
+        "p99_hours": 2334.5,
+        "merged_within_1h": 61823,
+        "merged_1h_to_1d": 22378,
+        "merged_1d_to_7d": 11995,
+        "merged_after_7d": 8156,
+        "negative_latency": 0
+      }
+    ],
+    "push_to_pr_funnel": [
+      {
+        "event_date": "2025-01-14",
+        "repos_pushed": 511579,
+        "repos_pushed_and_opened_pr": 45808,
+        "repos_pushed_opened_and_merged_pr": 35783,
+        "push_to_pr_pct": 8.95,
+        "pr_to_merge_pct": 78.12
+      },
+      {
+        "event_date": "2025-01-15",
+        "repos_pushed": 524063,
+        "repos_pushed_and_opened_pr": 47119,
+        "repos_pushed_opened_and_merged_pr": 37095,
+        "push_to_pr_pct": 8.99,
+        "pr_to_merge_pct": 78.73
+      },
+      {
+        "event_date": "2025-01-16",
+        "repos_pushed": 523215,
+        "repos_pushed_and_opened_pr": 48503,
+        "repos_pushed_opened_and_merged_pr": 36998,
+        "push_to_pr_pct": 9.27,
+        "pr_to_merge_pct": 76.28
+      }
+    ],
+    "top_repos_by_stars": [
+      {
+        "event_date": "2025-01-14",
+        "stars_rank": 1,
+        "repo_name": "campsite/campsite",
+        "stars": 1904,
+        "forks": 275
+      },
+      {
+        "event_date": "2025-01-14",
+        "stars_rank": 2,
+        "repo_name": "TabbyML/tabby",
+        "stars": 1060,
+        "forks": 42
+      },
+      {
+        "event_date": "2025-01-14",
+        "stars_rank": 3,
+        "repo_name": "inkonchain/node",
+        "stars": 932,
+        "forks": 12
+      },
+      {
+        "event_date": "2025-01-14",
+        "stars_rank": 4,
+        "repo_name": "FujiwaraChoki/MoneyPrinterV2",
+        "stars": 903,
+        "forks": 96
+      },
+      {
+        "event_date": "2025-01-14",
+        "stars_rank": 5,
+        "repo_name": "inkonchain/ink-kit",
+        "stars": 880,
+        "forks": 8
+      },
+      {
+        "event_date": "2025-01-15",
+        "stars_rank": 1,
+        "repo_name": "TabbyML/tabby",
+        "stars": 1413,
+        "forks": 62
+      },
+      {
+        "event_date": "2025-01-15",
+        "stars_rank": 2,
+        "repo_name": "MiniMax-AI/MiniMax-01",
+        "stars": 861,
+        "forks": 54
+      },
+      {
+        "event_date": "2025-01-15",
+        "stars_rank": 3,
+        "repo_name": "inkonchain/docs",
+        "stars": 727,
+        "forks": 6
+      },
+      {
+        "event_date": "2025-01-15",
+        "stars_rank": 4,
+        "repo_name": "inkonchain/node",
+        "stars": 724,
+        "forks": 8
+      },
+      {
+        "event_date": "2025-01-15",
+        "stars_rank": 5,
+        "repo_name": "inkonchain/ink-kit",
+        "stars": 710,
+        "forks": 7
+      },
+      {
+        "event_date": "2025-01-16",
+        "stars_rank": 1,
+        "repo_name": "unionlabs/union",
+        "stars": 3959,
+        "forks": 276
+      },
+      {
+        "event_date": "2025-01-16",
+        "stars_rank": 2,
+        "repo_name": "inkonchain/node",
+        "stars": 933,
+        "forks": 11
+      },
+      {
+        "event_date": "2025-01-16",
+        "stars_rank": 3,
+        "repo_name": "inkonchain/docs",
+        "stars": 930,
+        "forks": 6
+      },
+      {
+        "event_date": "2025-01-16",
+        "stars_rank": 4,
+        "repo_name": "TabbyML/tabby",
+        "stars": 924,
+        "forks": 46
+      },
+      {
+        "event_date": "2025-01-16",
+        "stars_rank": 5,
+        "repo_name": "inkonchain/ink-kit",
+        "stars": 899,
+        "forks": 6
+      }
+    ]
+  },
+  "schema_drift": {
+    "probed_file": "2025-01-14-0.json.gz",
+    "sampling_ratio": 0.05,
+    "new_top_level": [],
+    "missing": [],
+    "type_changes": []
+  },
+  "status": "passed",
+  "checks": [
+    {
+      "name": "bronze_rows_match_source_records",
+      "passed": true,
+      "observed": 16247803,
+      "expected": 16247803,
+      "severity": "error"
+    },
+    {
+      "name": "bronze_has_every_source_file",
+      "passed": true,
+      "observed": 72,
+      "expected": 72,
+      "severity": "error"
+    },
+    {
+      "name": "bronze_corrupt_pct",
+      "passed": true,
+      "observed": 0.0,
+      "expected": "<= 0.1",
+      "severity": "error"
+    },
+    {
+      "name": "bronze_not_empty",
+      "passed": true,
+      "observed": 16247803,
+      "expected": "> 0",
+      "severity": "error"
+    },
+    {
+      "name": "silver_event_id_unique",
+      "passed": true,
+      "observed": 16247790,
+      "expected": 16247790,
+      "severity": "error"
+    },
+    {
+      "name": "silver_reconciles_with_bronze",
+      "passed": true,
+      "observed": 16247790,
+      "expected": 16247790,
+      "severity": "error"
+    },
+    {
+      "name": "silver_hour_in_range",
+      "passed": true,
+      "observed": [
+        0,
+        23
+      ],
+      "expected": "[0, 23]",
+      "severity": "error"
+    },
+    {
+      "name": "silver_no_null_event_id",
+      "passed": true,
+      "observed": 0,
+      "expected": 0,
+      "severity": "error"
+    },
+    {
+      "name": "silver_no_null_event_type",
+      "passed": true,
+      "observed": 0,
+      "expected": 0,
+      "severity": "error"
+    },
+    {
+      "name": "silver_no_null_created_at",
+      "passed": true,
+      "observed": 0,
+      "expected": 0,
+      "severity": "error"
+    },
+    {
+      "name": "silver_no_null_event_date",
+      "passed": true,
+      "observed": 0,
+      "expected": 0,
+      "severity": "error"
+    },
+    {
+      "name": "silver_no_null_event_hour",
+      "passed": true,
+      "observed": 0,
+      "expected": 0,
+      "severity": "error"
+    },
+    {
+      "name": "silver_no_null_actor_id",
+      "passed": true,
+      "observed": 0,
+      "expected": 0,
+      "severity": "error"
+    },
+    {
+      "name": "silver_no_null_repo_id",
+      "passed": true,
+      "observed": 0,
+      "expected": 0,
+      "severity": "error"
+    },
+    {
+      "name": "silver_events_outside_window_pct",
+      "passed": true,
+      "observed": 0.0,
+      "expected": "< 1",
+      "severity": "warn"
+    },
+    {
+      "name": "silver_bot_rows",
+      "passed": true,
+      "observed": 5541610,
+      "expected": null,
+      "severity": "warn"
+    },
+    {
+      "name": "gold_hourly_reconciles_with_silver",
+      "passed": true,
+      "observed": 10706180,
+      "expected": 10706180,
+      "severity": "error"
+    },
+    {
+      "name": "gold_daily_reconciles_with_silver",
+      "passed": true,
+      "observed": 10706180,
+      "expected": 10706180,
+      "severity": "error"
+    },
+    {
+      "name": "gold_top_repos_unique_per_day",
+      "passed": true,
+      "observed": 0,
+      "expected": 0,
+      "severity": "error"
+    },
+    {
+      "name": "gold_top_repos_not_empty",
+      "passed": true,
+      "observed": 1,
+      "expected": 1,
+      "severity": "error"
+    },
+    {
+      "name": "gold_pr_latency_non_negative",
+      "passed": true,
+      "observed": 0,
+      "expected": 0,
+      "severity": "warn"
+    },
+    {
+      "name": "gold_merged_prs_found",
+      "passed": true,
+      "observed": 314662,
+      "expected": "> 0",
+      "severity": "warn"
+    }
+  ]
+}
