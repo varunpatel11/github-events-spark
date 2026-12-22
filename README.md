@@ -71,7 +71,7 @@ The tables below are `gh-events render` output for that run's `pipeline.json` an
 
 Bronze parsed 402 MB/s of JSON (101 MB/s per core). All pipeline steps including checks: 273.9 s.
 
-Data quality: 22/22 checks passed. Bronze 16,247,803 rows = 0 corrupt + 0 rejected + 13 duplicates + 16,247,790 silver. Bots excluded from gold: 5,541,610 events.
+Data quality: 18/18 error gates passed, 3/3 warnings passed, 1 info metric (`silver_bot_rows` = 5,541,610; 22/22 checks in `pipeline.json`). Bronze 16,247,803 rows = 0 corrupt + 0 rejected + 13 duplicates + 16,247,790 silver. Bots excluded from gold: 5,541,610 events.
 
 | Experiment | Variant | Best wall time | Key evidence |
 |---|---|---|---|
@@ -90,8 +90,7 @@ In every experiment, all variants returned the same rows (row count plus checksu
 
 What the run shows:
 
-- **Broadcast join.** Broadcasting the 20,000-row dimension cut the join from 3.7 s to 0.8 s and
-  the shuffle from 157.9 MB to 0.
+- **Broadcast join.** With auto-broadcast disabled (`autoBroadcastJoinThreshold=-1`) on both variants, explicitly broadcasting the 20,000-row (366 KB) dimension cut the join from 3.7 s to 0.8 s and shuffle from 157.9 MB to ~0 (455 B).
 - **Small files.** Writing straight after a 200-partition shuffle produced 14,400 files of
   0.071 MB on average. Repartitioning by date and hour first produced 72 files of 7.459 MB. The
   write went from 113.2 s to 34.1 s, and the same query over the table from 5.8 s to 0.5 s.
