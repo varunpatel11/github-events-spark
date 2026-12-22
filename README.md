@@ -174,3 +174,7 @@ committed sample keeps ids, logins, repo names, types and timestamps; email fiel
 strings over 200 characters truncated ([scripts/make_sample.py](scripts/make_sample.py)).
 
 Code: MIT.
+
+## Built with AI assistance
+
+Designed and directed by Varun Patel; AI tools (Claude) assisted with drafting code, tests and documentation under review.
