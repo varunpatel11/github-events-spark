@@ -90,13 +90,13 @@ In every experiment, all variants returned the same rows (row count plus checksu
 
 What the run shows:
 
-- **Broadcast join.** With auto-broadcast disabled (`autoBroadcastJoinThreshold=-1`) on both variants, explicitly broadcasting the 20,000-row (366 KB) dimension cut the join from 3.7 s to 0.8 s and shuffle from 157.9 MB to ~0 (455 B).
+- **Broadcast join.** Controlled benchmark with auto-broadcast disabled (`autoBroadcastJoinThreshold=-1` and `adaptive.autoBroadcastJoinThreshold=-1`) on both variants; explicitly broadcasting the 20,000-row (366 KB) dimension cut the join from 3.7 s to 0.8 s and shuffle from 157.9 MB to ~0 (455 B). In default Spark (10 MB threshold), a 366 KB table is already auto-broadcast without a hint.
 - **Small files.** Writing straight after a 200-partition shuffle produced 14,400 files of
   0.071 MB on average (**1.02 GB total**). Repartitioning by date and hour first produced 72 files
   of 7.459 MB (**537 MB total**). The write went from 113.2 s to 34.1 s, and the same query over
   the table from 5.8 s to 0.5 s. *Confound:* compaction also cut total Parquet bytes nearly in half
-  (better compression/dictionary encoding across larger row groups), so the 11.6x read speedup
-  reflects both reduced file-open/footer overhead and fewer bytes scanned—not file count alone.
+  (better compression/dictionary encoding across larger row groups), so the 11.0x read speedup
+  (5.774 s to 0.525 s in `experiments.json`) reflects both reduced file-open/footer overhead and fewer bytes scanned—not file count alone.
 - **Partition pruning.** Filtering one hour on the partition columns read 1 file and 9.6 MB. The
   same filter on the timestamp column read all 72 files and 537.1 MB (0.1 s against 0.3 s).
 - **Skew.** `github-actions[bot]` alone is 20.07% of silver rows. AQE's skew join split the hot
