@@ -8,6 +8,7 @@ import platform
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from pyspark import StorageLevel
 from pyspark.sql import SparkSession
 
 from gh_events import gold
@@ -16,7 +17,7 @@ from gh_events.config import LakePaths, is_hour_file, parse_file_name
 from gh_events.metrics import dir_stats, measured
 from gh_events.quality import bronze_checks, enforce, gold_checks, silver_checks
 from gh_events.schema import RAW_EVENT_SCHEMA, diff_schema
-from gh_events.silver import SILVER_PARTITIONS, build_silver, write_partitioned
+from gh_events.silver import SILVER_PARTITIONS, deduplicate, flag_bots, flatten, write_partitioned
 from gh_events.spark_session import runtime_info
 
 
@@ -112,13 +113,18 @@ def run_pipeline(
         enforce(checks)  # no point building silver on a bronze that lost rows
 
         with measured(spark, "silver_write", steps):
-            write_partitioned(
-                build_silver(bronze),
-                str(lake.silver),
-                SILVER_PARTITIONS,
-                "compact",
-                max_records_per_file=max_records_per_file,
-            )
+            # Persist deduped rows so flag_bots' high-volume self-join reads bronze once, not twice.
+            deduped = deduplicate(flatten(bronze)).persist(StorageLevel.MEMORY_AND_DISK)
+            try:
+                write_partitioned(
+                    flag_bots(deduped),
+                    str(lake.silver),
+                    SILVER_PARTITIONS,
+                    "compact",
+                    max_records_per_file=max_records_per_file,
+                )
+            finally:
+                deduped.unpersist()
         steps["silver_write"]["output"] = dir_stats(lake.silver)
 
         silver = spark.read.parquet(str(lake.silver))
@@ -127,17 +133,21 @@ def run_pipeline(
             checks += silver_checks(silver, counts, window)
         enforce(checks)
 
-        human_events = gold.humans(silver)
+        # Persist human events so all 5 gold tables + gold_checks share one scan of silver.
+        human_events = gold.humans(silver).persist(StorageLevel.MEMORY_AND_DISK)
         tables = {}
-        with measured(spark, "gold_write", steps):
-            for name, build in gold.GOLD_TABLES.items():
-                df = build(human_events, top_n) if name == "top_repos" else build(human_events)
-                df.coalesce(1).write.mode("overwrite").parquet(str(lake.gold(name)))
-        for name in gold.GOLD_TABLES:
-            tables[name] = spark.read.parquet(str(lake.gold(name)))
-        with measured(spark, "gold_checks", steps):
-            silver_humans = human_events.count()
-            checks += gold_checks(silver_humans, tables)
+        try:
+            with measured(spark, "gold_write", steps):
+                for name, build in gold.GOLD_TABLES.items():
+                    df = build(human_events, top_n) if name == "top_repos" else build(human_events)
+                    df.coalesce(1).write.mode("overwrite").parquet(str(lake.gold(name)))
+            for name in gold.GOLD_TABLES:
+                tables[name] = spark.read.parquet(str(lake.gold(name)))
+            with measured(spark, "gold_checks", steps):
+                silver_humans = human_events.count()
+                checks += gold_checks(silver_humans, tables)
+        finally:
+            human_events.unpersist()
         report["row_counts"] = {
             "bronze": counts["rows"],
             "silver": silver.count(),

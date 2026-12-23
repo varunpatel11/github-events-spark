@@ -69,6 +69,14 @@ Five small tables over human events: daily active actors and repos with day-over
 top repos by stars and forks per day (`dense_rank`, `lag` for the previous day), PR merge latency
 percentiles and buckets, and a push to PR-opened to PR-merged funnel per day.
 
+**Redundant-scan fix (post-run `49465818874`).** In committed benchmark run `49465818874`
+(`cae9c5a5`), `silver_write` scanned bronze **twice** (`files_read: 144`, 1.18 GB) because
+`flag_bots` self-joined the uncached `deduplicate(flatten(bronze))` frame, and `gold_write`
+scanned silver **five times** (`files_read: 360`, 2.69 GB) across the five gold builders.
+`pipeline.py` now persists both intermediate DataFrames (`StorageLevel.MEMORY_AND_DISK`) and
+unpersists them in `finally:` blocks so each step reads its upstream Parquet once. Existing
+benchmark numbers in the README stay tied to run `49465818874` until the next manual workflow run.
+
 ## 3. Data quality and reconciliation
 
 Every layer reconciles with the one before it, and the first with a count Spark did not produce:
@@ -104,7 +112,13 @@ Three variants, all checked to return identical rows (count plus `bit_xor(xxhash
    lowered to 4 MB. Coalescing is switched off so the partition count matches the baseline.
 3. **Salting, AQE off.** Keys with more rows than an average partition get `ceil(rows / average)`
    salts; their fact rows get a random salt and their dimension row is copied once per salt.
-   Detecting hot keys costs an extra aggregation, reported separately.
+   Detecting hot keys costs an extra aggregation (`hot_key_detection_wall_s`: `2.485 s` in run
+   `49465818874`), making end-to-end cost `~8.2 s` (`5.716 s` join + `2.485 s` detection).
+
+**Metrics collector note (post-run `49465818874`).** Run `49465818874` recorded
+`join_operators: []` for `aqe_skew_join` because Spark's `/sql?details=true&planDescription=false`
+omitted the AQE-rewritten join node from `nodes`. `metrics.py` now requests `planDescription=true`
+and falls back to parsing the final `AdaptiveSparkPlan isFinalPlan=true` physical plan section.
 
 When to use which: AQE is free to turn on and handles skewed sort-merge and shuffled-hash joins,
 but not skewed aggregations, windows, or the preserved side of an outer join. Salting works

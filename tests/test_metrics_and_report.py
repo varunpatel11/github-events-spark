@@ -57,6 +57,28 @@ def test_summarise_sql_finds_join_and_scan_metrics():
     assert summary["aqe_skew"] == {"number of skewed partitions": 1.0, "number of skewed partition splits": 9.0}
 
 
+def test_summarise_sql_extracts_aqe_join_from_plan_description():
+    executions = [
+        {
+            "nodes": [
+                {
+                    "nodeName": "AQEShuffleRead",
+                    "metrics": [{"name": "number of skewed partitions", "value": "1"}],
+                }
+            ],
+            "planDescription": (
+                "== Physical Plan ==\n"
+                "AdaptiveSparkPlan isFinalPlan=true\n"
+                "+- == Final Plan ==\n"
+                "   +- SortMergeJoin [actor_id#1], [actor_id#2], Inner\n"
+            ),
+        }
+    ]
+    summary = summarise_sql(executions)
+    assert summary["join_operators"] == ["SortMergeJoin"]
+    assert summary["aqe_skew"] == {"number of skewed partitions": 1.0}
+
+
 def test_stage_summary_picks_heaviest_shuffle_stage_and_skew_ratio():
     stages = [
         {"stageId": 1, "status": "COMPLETE", "numCompleteTasks": 4, "executorRunTime": 100, "shuffleWriteBytes": 50},
@@ -111,6 +133,14 @@ def test_render_produces_tables_from_reports():
         "checks": [{"passed": True}, {"passed": True}],
     }
     experiments = {
+        "skew_join": {
+            "hot_key_detection_wall_s": 2.5,
+            "hot_keys": 6,
+            "profile": {"rows": 1000, "predicted_skew_ratio": 50.0, "top_keys": [{"label": "bot", "share_pct": 20.0}]},
+            "variants": {
+                "salted_no_aqe": _variant(5.7, sql={"join_operators": ["SortMergeJoin"]}),
+            },
+        },
         "broadcast_join": {
             "dim_rows": 20000,
             "variants": {
@@ -133,3 +163,4 @@ def test_render_produces_tables_from_reports():
     assert "BroadcastHashJoin" in text
     assert "files read 1," in text
     assert "Bronze parsed 83 MB/s of JSON (21 MB/s per core)" in text
+    assert "(+ 2.5 s hot-key detection = 8.2 s total)" in text

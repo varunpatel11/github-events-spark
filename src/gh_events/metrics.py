@@ -29,6 +29,7 @@ _DURATION_MS = {"ms": 1, "s": 1000, "m": 60_000, "h": 3_600_000}
 # SQL metrics worth keeping, by plan node name.
 _SCAN_METRICS = ("number of files read", "size of files read", "number of partitions read", "number of output rows")
 _JOIN_NODES = ("SortMergeJoin", "BroadcastHashJoin", "ShuffledHashJoin", "BroadcastNestedLoopJoin")
+_JOIN_RE = re.compile(r"\b(" + "|".join(_JOIN_NODES) + r")\b")
 
 
 def parse_metric_value(value: str) -> float | None:
@@ -51,16 +52,29 @@ def parse_metric_value(value: str) -> float | None:
     return None
 
 
+def _extract_joins_from_plan_description(plan_desc: str) -> list[str]:
+    """Fallback for AQE plans where join operators are omitted from `/sql` `nodes`."""
+    section = plan_desc.split("== Physical Plan ==", 1)[-1]
+    if "isFinalPlan=true" in section:
+        # Take the final executed section when both initial and final AQE plans appear.
+        idx = section.rfind("AdaptiveSparkPlan isFinalPlan=true")
+        if idx != -1:
+            section = section[idx:]
+    return _JOIN_RE.findall(section)
+
+
 def summarise_sql(executions: list[dict]) -> dict:
     """Pull join strategies and scan metrics out of `/sql?details=true` entries."""
     joins: list[str] = []
     scans: list[dict] = []
     skew: dict[str, float] = {}
     for execution in executions:
+        exec_joins: list[str] = []
         for node in execution.get("nodes", []):
             name = node.get("nodeName", "")
-            if name in _JOIN_NODES:
-                joins.append(name)
+            for join_name in _JOIN_NODES:
+                if join_name in name:
+                    exec_joins.append(join_name)
             # AQEShuffleRead reports how many skewed partitions it split, and into how many reads.
             for metric in node.get("metrics", []):
                 if "skew" in metric["name"]:
@@ -69,6 +83,9 @@ def summarise_sql(executions: list[dict]) -> dict:
             if name.startswith("Scan "):
                 metrics = {m["name"]: parse_metric_value(m["value"]) for m in node.get("metrics", [])}
                 scans.append({"node": name, **{k: metrics.get(k) for k in _SCAN_METRICS if k in metrics}})
+        if not exec_joins and isinstance(execution.get("planDescription"), str):
+            exec_joins = _extract_joins_from_plan_description(execution["planDescription"])
+        joins.extend(exec_joins)
     return {
         "join_operators": sorted(set(joins)),
         "files_read": _sum(scans, "number of files read"),
@@ -165,7 +182,7 @@ class SparkMetrics:
                 summary = self._get(f"/stages/{sid}/{attempt['attemptId']}/taskSummary?quantiles=0.5,0.9,1.0")
                 attempt["_task_quantiles"] = task_quantiles(summary or {})
                 stages.append(attempt)
-        executions = self._get("/sql?details=true&planDescription=false&offset=0&length=100000") or []
+        executions = self._get("/sql?details=true&planDescription=true&offset=0&length=100000") or []
         mine = [
             e
             for e in executions

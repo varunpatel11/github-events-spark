@@ -109,8 +109,13 @@ def render_experiments(exp: dict) -> str:
                     f"; AQE split {_int(skew['number of skewed partitions'])} skewed partition(s) into "
                     f"{_int(skew.get('number of skewed partition splits'))} reads"
                 )
+            detect_note = ""
+            if name == "salted_no_aqe" and sj.get("hot_key_detection_wall_s") is not None:
+                detect_s = float(sj["hot_key_detection_wall_s"])
+                total_s = float(variant["best_wall_s"]) + detect_s
+                detect_note = f" (+ {_s(detect_s)} hot-key detection = {_s(total_s)} total)"
             out.append(
-                f"| Skewed join | {name} | {wall} | join stage: {_int(stage.get('tasks'))} tasks, "
+                f"| Skewed join | {name} | {wall}{detect_note} | join stage: {_int(stage.get('tasks'))} tasks, "
                 f"max task {_int(stage.get('task_ms_max'))} ms vs median {_int(stage.get('task_ms_p50'))} ms "
                 f"(x{stage.get('skew_ratio_max_over_p50')}){split} |"
             )

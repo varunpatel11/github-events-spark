@@ -77,7 +77,7 @@ Data quality: 18/18 error gates passed, 3/3 warning thresholds passed, 1 informa
 |---|---|---|---|
 | Skewed join | sort_merge_no_aqe | 4.1 s | join stage: 200 tasks, max task 1,227 ms vs median 29 ms (x42.31) |
 | Skewed join | aqe_skew_join | 4.2 s | join stage: 205 tasks, max task 284 ms vs median 30 ms (x9.47); AQE split 1 skewed partition(s) into 6 reads |
-| Skewed join | salted_no_aqe | 5.7 s | join stage: 200 tasks, max task 205 ms vs median 55 ms (x3.73) |
+| Skewed join | salted_no_aqe | 5.7 s (+ 2.5 s hot-key detection = 8.2 s total) | join stage: 200 tasks, max task 205 ms vs median 55 ms (x3.73) |
 | | profile | | top key `github-actions[bot]` = 20.07% of 16,247,790 rows; predicted partition skew x59.3; 6 hot keys salted |
 | Broadcast vs sort-merge (20,000-row dim) | sort_merge | 3.7 s | SortMergeJoin; shuffle written 157.9 MB |
 | Broadcast vs sort-merge (20,000-row dim) | broadcast_hash | 0.8 s | BroadcastHashJoin; shuffle written 0.0 MB |
@@ -103,8 +103,15 @@ What the run shows:
   partition into 6 reads and cut the slowest join task from 1,227 ms to 284 ms, but wall time
   did not improve (4.1 s without AQE, 4.2 s with it). On 4 cores the stage is bound by total task
   time, not by its slowest task ([DESIGN.md, section 4](docs/DESIGN.md#4-skew)). Manual salting
-  evened the tasks out further but was slower, 5.7 s, because it adds work: its tasks ran 20.8 s
+  evened the tasks out further but was slower, 5.7 s join time (**~8.2 s total** including 2.5 s
+  hot-key detection in `experiments.json`), because it adds work: its tasks ran 20.8 s
   in total against 14.4 s for the baseline.
+
+Note on post-run fixes: `pipeline.py` now persists intermediate DataFrames to eliminate the
+redundant bronze (2x in `silver_write`) and silver (5x in `gold_write`) scans seen in run
+`49465818874`, and `metrics.py` now reads `planDescription=true` to capture AQE join operators
+(run `49465818874` logged `join_operators: []` for `aqe_skew_join`). Numbers above remain from run
+`49465818874` (`cae9c5a`) until the next manual benchmark workflow run.
 
 Limits: one run, on one GitHub-hosted runner with 4 vCPU, with Spark in local mode (driver and
 executors in one JVM, so no network shuffle). Absolute times on a cluster will differ. File
