@@ -153,6 +153,12 @@ benchmark, 9.9 MB at most), so silver files are
 below the 128 MB target by construction. Partitioning by hour is chosen for the pruning experiment
 and for the 100x case; at this volume, date-only partitioning would give better-sized files.
 
+Note on the benchmark confound: in run `49465818874`, the naive layout wrote 1,018.4 MB across
+14,400 files while the compact layout wrote 537.0 MB across 72 files. The ~1.9x drop in compressed
+bytes (larger row groups and dictionary/RLE pages) contributes to the read speedup alongside fewer
+file opens and footer reads. Isolating file-count overhead alone would require padding or writing
+identical total compressed bytes under both layouts.
+
 ## 7. Partition pruning
 
 Selecting one hour by `event_date` and `event_hour` lets Spark skip every other folder at

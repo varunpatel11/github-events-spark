@@ -21,7 +21,7 @@ class CheckResult:
     passed: bool
     observed: Any
     expected: Any = None
-    severity: str = "error"  # "error" fails the job, "warn" is reported only
+    severity: str = "error"  # "error" fails the job; "warn" and "info" are reported only
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -106,7 +106,7 @@ def silver_checks(silver: DataFrame, counts: dict, window: tuple[str, str] | Non
         results.append(
             CheckResult("silver_events_outside_window_pct", outside_pct < 1.0, round(outside_pct, 4), "< 1", "warn")
         )
-    results.append(CheckResult("silver_bot_rows", True, int(row["bot_rows"] or 0), None, "warn"))
+    results.append(CheckResult("silver_bot_rows", True, int(row["bot_rows"] or 0), None, "info"))
     return results
 
 

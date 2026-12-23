@@ -71,7 +71,7 @@ The tables below are `gh-events render` output for that run's `pipeline.json` an
 
 Bronze parsed 402 MB/s of JSON (101 MB/s per core). All pipeline steps including checks: 273.9 s.
 
-Data quality: 18/18 error gates passed, 3/3 warnings passed, 1 info metric (`silver_bot_rows` = 5,541,610; 22/22 checks in `pipeline.json`). Bronze 16,247,803 rows = 0 corrupt + 0 rejected + 13 duplicates + 16,247,790 silver. Bots excluded from gold: 5,541,610 events.
+Data quality: 18/18 error gates passed, 3/3 warning thresholds passed, 1 informational metric (`silver_bot_rows` = 5,541,610; 22/22 checks in `pipeline.json`, where run `49465818874` recorded `silver_bot_rows` as `severity: "warn"` with `expected: null`; `quality.py` now labels it `"info"`). Bronze 16,247,803 rows = 0 corrupt + 0 rejected + 13 duplicates + 16,247,790 silver. Bots excluded from gold: 5,541,610 events.
 
 | Experiment | Variant | Best wall time | Key evidence |
 |---|---|---|---|
@@ -81,8 +81,8 @@ Data quality: 18/18 error gates passed, 3/3 warnings passed, 1 info metric (`sil
 | | profile | | top key `github-actions[bot]` = 20.07% of 16,247,790 rows; predicted partition skew x59.3; 6 hot keys salted |
 | Broadcast vs sort-merge (20,000-row dim) | sort_merge | 3.7 s | SortMergeJoin; shuffle written 157.9 MB |
 | Broadcast vs sort-merge (20,000-row dim) | broadcast_hash | 0.8 s | BroadcastHashJoin; shuffle written 0.0 MB |
-| Small files | naive | write 113.2 s, read 5.8 s | 14,400 files, avg 0.071 MB, 14,400 under 1 MB |
-| Small files | compact | write 34.1 s, read 0.5 s | 72 files, avg 7.459 MB, 0 under 1 MB |
+| Small files | naive | write 113.2 s, read 5.8 s | 14,400 files, 1,018.4 MB total, avg 0.071 MB, 14,400 under 1 MB |
+| Small files | compact | write 34.1 s, read 0.5 s | 72 files, 537.0 MB total, avg 7.459 MB, 0 under 1 MB |
 | Partition pruning | timestamp_filter | 0.3 s | files read 72, bytes read 537.1 MB |
 | Partition pruning | partition_filter | 0.1 s | files read 1, bytes read 9.6 MB |
 
@@ -92,8 +92,11 @@ What the run shows:
 
 - **Broadcast join.** With auto-broadcast disabled (`autoBroadcastJoinThreshold=-1`) on both variants, explicitly broadcasting the 20,000-row (366 KB) dimension cut the join from 3.7 s to 0.8 s and shuffle from 157.9 MB to ~0 (455 B).
 - **Small files.** Writing straight after a 200-partition shuffle produced 14,400 files of
-  0.071 MB on average. Repartitioning by date and hour first produced 72 files of 7.459 MB. The
-  write went from 113.2 s to 34.1 s, and the same query over the table from 5.8 s to 0.5 s.
+  0.071 MB on average (**1.02 GB total**). Repartitioning by date and hour first produced 72 files
+  of 7.459 MB (**537 MB total**). The write went from 113.2 s to 34.1 s, and the same query over
+  the table from 5.8 s to 0.5 s. *Confound:* compaction also cut total Parquet bytes nearly in half
+  (better compression/dictionary encoding across larger row groups), so the 11.6x read speedup
+  reflects both reduced file-open/footer overhead and fewer bytes scanned—not file count alone.
 - **Partition pruning.** Filtering one hour on the partition columns read 1 file and 9.6 MB. The
   same filter on the timestamp column read all 72 files and 537.1 MB (0.1 s against 0.3 s).
 - **Skew.** `github-actions[bot]` alone is 20.07% of silver rows. AQE's skew join split the hot
