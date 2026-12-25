@@ -1,0 +1,3758 @@
+{
+  "kind": "experiments",
+  "host": {
+    "cpus": 4,
+    "memory_gb": 15.6,
+    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "github_run_id": "51731316921",
+    "github_sha": "dc53d34865e00dcde0a767341408a11f5a288fea",
+    "runner": "GitHub Actions 1000000122",
+    "runner_os_image": "ubuntu26",
+    "runner_image_version": "20261214.36.1"
+  },
+  "spark": {
+    "spark_version": "4.1.4",
+    "java_version": "17.0.21.1",
+    "master": "local[*]",
+    "default_parallelism": 4,
+    "driver_memory": "10g",
+    "shuffle_partitions": 200
+  },
+  "experiments": {
+    "skew_join": {
+      "question": "events JOIN dim_actor on actor_id, where a few bot accounts dominate",
+      "profile": {
+        "rows": 16247790,
+        "distinct_keys": 1474612,
+        "top_keys": [
+          {
+            "key": 41898282,
+            "label": "github-actions[bot]",
+            "rows": 3261477,
+            "share_pct": 20.07
+          },
+          {
+            "key": 29139614,
+            "label": "renovate[bot]",
+            "rows": 263924,
+            "share_pct": 1.62
+          },
+          {
+            "key": 49699333,
+            "label": "dependabot[bot]",
+            "rows": 251141,
+            "share_pct": 1.55
+          },
+          {
+            "key": 166895733,
+            "label": "swa-runner-app[bot]",
+            "rows": 186608,
+            "share_pct": 1.15
+          },
+          {
+            "key": 39814207,
+            "label": "pull[bot]",
+            "rows": 172473,
+            "share_pct": 1.06
+          },
+          {
+            "key": 173535095,
+            "label": "frdpzk2",
+            "rows": 94497,
+            "share_pct": 0.58
+          },
+          {
+            "key": 189940028,
+            "label": "CelestiaNFT",
+            "rows": 71174,
+            "share_pct": 0.44
+          },
+          {
+            "key": 10810283,
+            "label": "direwolf-github",
+            "rows": 59638,
+            "share_pct": 0.37
+          },
+          {
+            "key": 97433258,
+            "label": "iniadittt",
+            "rows": 47488,
+            "share_pct": 0.29
+          },
+          {
+            "key": 174420527,
+            "label": "frdpzk3",
+            "rows": 45310,
+            "share_pct": 0.28
+          }
+        ],
+        "partitions": 200,
+        "predicted_partition_rows_max": 3312336,
+        "predicted_partition_rows_median": 55849,
+        "predicted_skew_ratio": 59.3
+      },
+      "profile_wall_s": 11.019,
+      "hot_keys": 6,
+      "hot_key_detection_wall_s": 3.594,
+      "variants": {
+        "sort_merge_no_aqe": {
+          "conf": {
+            "spark.sql.autoBroadcastJoinThreshold": "-1",
+            "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1",
+            "spark.sql.shuffle.partitions": "200",
+            "spark.sql.adaptive.enabled": "false"
+          },
+          "runs": [
+            {
+              "label": "skew_join:sort_merge_no_aqe:0",
+              "result": [
+                16247790,
+                -8907769864628364628
+              ],
+              "wall_s": 7.172,
+              "jobs": 1,
+              "stages": 4,
+              "tasks": 212,
+              "executor_run_ms": 24128,
+              "input_bytes": 2470416,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 183165465,
+              "shuffle_write_bytes": 183165465,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 38,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 200,
+                "executor_run_ms": 14075,
+                "shuffle_read_bytes": 183152624,
+                "shuffle_write_bytes": 12841,
+                "task_ms_p50": 52.0,
+                "task_ms_p90": 105.0,
+                "task_ms_max": 1549.0,
+                "skew_ratio_max_over_p50": 29.79
+              },
+              "per_stage": [
+                {
+                  "stage_id": 36,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 4,
+                  "executor_run_ms": 2040,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 39872729,
+                  "task_ms_p50": 505.0,
+                  "task_ms_p90": 530.0,
+                  "task_ms_max": 530.0,
+                  "skew_ratio_max_over_p50": 1.05
+                },
+                {
+                  "stage_id": 37,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 7994,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 143279895,
+                  "task_ms_p50": 1369.0,
+                  "task_ms_p90": 1566.0,
+                  "task_ms_max": 1566.0,
+                  "skew_ratio_max_over_p50": 1.14
+                },
+                {
+                  "stage_id": 38,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 200,
+                  "executor_run_ms": 14075,
+                  "shuffle_read_bytes": 183152624,
+                  "shuffle_write_bytes": 12841,
+                  "task_ms_p50": 52.0,
+                  "task_ms_p90": 105.0,
+                  "task_ms_max": 1549.0,
+                  "skew_ratio_max_over_p50": 29.79
+                },
+                {
+                  "stage_id": 39,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 19,
+                  "shuffle_read_bytes": 12841,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 19.0,
+                  "task_ms_p90": 19.0,
+                  "task_ms_max": 19.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "SortMergeJoin"
+                ],
+                "files_read": 76.0,
+                "bytes_read": 572207923.2,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 4.0,
+                    "size of files read": 24851251.2,
+                    "number of output rows": 1474612.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "skew_join:sort_merge_no_aqe:1",
+              "result": [
+                16247790,
+                -8907769864628364628
+              ],
+              "wall_s": 5.173,
+              "jobs": 1,
+              "stages": 4,
+              "tasks": 212,
+              "executor_run_ms": 18155,
+              "input_bytes": 2470416,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 183165465,
+              "shuffle_write_bytes": 183165465,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 56,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 200,
+                "executor_run_ms": 10631,
+                "shuffle_read_bytes": 183152624,
+                "shuffle_write_bytes": 12841,
+                "task_ms_p50": 39.0,
+                "task_ms_p90": 72.0,
+                "task_ms_max": 1399.0,
+                "skew_ratio_max_over_p50": 35.87
+              },
+              "per_stage": [
+                {
+                  "stage_id": 54,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 6540,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 143279895,
+                  "task_ms_p50": 1022.0,
+                  "task_ms_p90": 1112.0,
+                  "task_ms_max": 1112.0,
+                  "skew_ratio_max_over_p50": 1.09
+                },
+                {
+                  "stage_id": 55,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 4,
+                  "executor_run_ms": 979,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 39872729,
+                  "task_ms_p50": 236.0,
+                  "task_ms_p90": 293.0,
+                  "task_ms_max": 293.0,
+                  "skew_ratio_max_over_p50": 1.24
+                },
+                {
+                  "stage_id": 56,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 200,
+                  "executor_run_ms": 10631,
+                  "shuffle_read_bytes": 183152624,
+                  "shuffle_write_bytes": 12841,
+                  "task_ms_p50": 39.0,
+                  "task_ms_p90": 72.0,
+                  "task_ms_max": 1399.0,
+                  "skew_ratio_max_over_p50": 35.87
+                },
+                {
+                  "stage_id": 57,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 5,
+                  "shuffle_read_bytes": 12841,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 5.0,
+                  "task_ms_p90": 5.0,
+                  "task_ms_max": 5.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "SortMergeJoin"
+                ],
+                "files_read": 76.0,
+                "bytes_read": 572207923.2,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 4.0,
+                    "size of files read": 24851251.2,
+                    "number of output rows": 1474612.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "skew_join:sort_merge_no_aqe:2",
+              "result": [
+                16247790,
+                -8907769864628364628
+              ],
+              "wall_s": 4.8,
+              "jobs": 1,
+              "stages": 4,
+              "tasks": 212,
+              "executor_run_ms": 16123,
+              "input_bytes": 2470416,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 183165465,
+              "shuffle_write_bytes": 183165465,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 74,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 200,
+                "executor_run_ms": 9112,
+                "shuffle_read_bytes": 183152624,
+                "shuffle_write_bytes": 12841,
+                "task_ms_p50": 32.0,
+                "task_ms_p90": 64.0,
+                "task_ms_max": 1259.0,
+                "skew_ratio_max_over_p50": 39.34
+              },
+              "per_stage": [
+                {
+                  "stage_id": 72,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 4,
+                  "executor_run_ms": 916,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 39872729,
+                  "task_ms_p50": 233.0,
+                  "task_ms_p90": 235.0,
+                  "task_ms_max": 235.0,
+                  "skew_ratio_max_over_p50": 1.01
+                },
+                {
+                  "stage_id": 73,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 6087,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 143279895,
+                  "task_ms_p50": 995.0,
+                  "task_ms_p90": 1086.0,
+                  "task_ms_max": 1086.0,
+                  "skew_ratio_max_over_p50": 1.09
+                },
+                {
+                  "stage_id": 74,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 200,
+                  "executor_run_ms": 9112,
+                  "shuffle_read_bytes": 183152624,
+                  "shuffle_write_bytes": 12841,
+                  "task_ms_p50": 32.0,
+                  "task_ms_p90": 64.0,
+                  "task_ms_max": 1259.0,
+                  "skew_ratio_max_over_p50": 39.34
+                },
+                {
+                  "stage_id": 75,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 8,
+                  "shuffle_read_bytes": 12841,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 8.0,
+                  "task_ms_p90": 8.0,
+                  "task_ms_max": 8.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "SortMergeJoin"
+                ],
+                "files_read": 76.0,
+                "bytes_read": 572207923.2,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 4.0,
+                    "size of files read": 24851251.2,
+                    "number of output rows": 1474612.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            }
+          ],
+          "best_wall_s": 4.8,
+          "wall_s_all": [
+            7.172,
+            5.173,
+            4.8
+          ],
+          "result": [
+            16247790,
+            -8907769864628364628
+          ]
+        },
+        "aqe_skew_join": {
+          "conf": {
+            "spark.sql.autoBroadcastJoinThreshold": "-1",
+            "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1",
+            "spark.sql.shuffle.partitions": "200",
+            "spark.sql.adaptive.enabled": "true",
+            "spark.sql.adaptive.skewJoin.enabled": "true",
+            "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "5",
+            "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "4m",
+            "spark.sql.adaptive.advisoryPartitionSizeInBytes": "4m",
+            "spark.sql.adaptive.coalescePartitions.enabled": "false"
+          },
+          "runs": [
+            {
+              "label": "skew_join:aqe_skew_join:0",
+              "result": [
+                16247790,
+                -8907769864628364628
+              ],
+              "wall_s": 5.264,
+              "jobs": 4,
+              "stages": 4,
+              "tasks": 217,
+              "executor_run_ms": 18225,
+              "input_bytes": 2470416,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 184178775,
+              "shuffle_write_bytes": 183165790,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 44,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 205,
+                "executor_run_ms": 10102,
+                "shuffle_read_bytes": 184165609,
+                "shuffle_write_bytes": 13166,
+                "task_ms_p50": 37.0,
+                "task_ms_p90": 68.0,
+                "task_ms_max": 292.0,
+                "skew_ratio_max_over_p50": 7.89
+              },
+              "per_stage": [
+                {
+                  "stage_id": 40,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 7074,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 143279895,
+                  "task_ms_p50": 1123.0,
+                  "task_ms_p90": 1259.0,
+                  "task_ms_max": 1259.0,
+                  "skew_ratio_max_over_p50": 1.12
+                },
+                {
+                  "stage_id": 41,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 4,
+                  "executor_run_ms": 1039,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 39872729,
+                  "task_ms_p50": 265.0,
+                  "task_ms_p90": 288.0,
+                  "task_ms_max": 288.0,
+                  "skew_ratio_max_over_p50": 1.09
+                },
+                {
+                  "stage_id": 44,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 205,
+                  "executor_run_ms": 10102,
+                  "shuffle_read_bytes": 184165609,
+                  "shuffle_write_bytes": 13166,
+                  "task_ms_p50": 37.0,
+                  "task_ms_p90": 68.0,
+                  "task_ms_max": 292.0,
+                  "skew_ratio_max_over_p50": 7.89
+                },
+                {
+                  "stage_id": 48,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 10,
+                  "shuffle_read_bytes": 13166,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 10.0,
+                  "task_ms_p90": 10.0,
+                  "task_ms_max": 10.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "SortMergeJoin"
+                ],
+                "files_read": 76.0,
+                "bytes_read": 572207923.2,
+                "partitions_read": 72.0,
+                "aqe_skew": {
+                  "number of skewed partitions": 1.0,
+                  "number of skewed partition splits": 6.0
+                },
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 4.0,
+                    "size of files read": 24851251.2,
+                    "number of output rows": 1474612.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "skew_join:aqe_skew_join:1",
+              "result": [
+                16247790,
+                -8907769864628364628
+              ],
+              "wall_s": 4.885,
+              "jobs": 4,
+              "stages": 4,
+              "tasks": 217,
+              "executor_run_ms": 16456,
+              "input_bytes": 2470416,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 184178775,
+              "shuffle_write_bytes": 183165790,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 62,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 205,
+                "executor_run_ms": 9144,
+                "shuffle_read_bytes": 184165609,
+                "shuffle_write_bytes": 13166,
+                "task_ms_p50": 33.0,
+                "task_ms_p90": 66.0,
+                "task_ms_max": 303.0,
+                "skew_ratio_max_over_p50": 9.18
+              },
+              "per_stage": [
+                {
+                  "stage_id": 58,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 4,
+                  "executor_run_ms": 1042,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 39872729,
+                  "task_ms_p50": 272.0,
+                  "task_ms_p90": 300.0,
+                  "task_ms_max": 300.0,
+                  "skew_ratio_max_over_p50": 1.1
+                },
+                {
+                  "stage_id": 59,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 6265,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 143279895,
+                  "task_ms_p50": 1046.0,
+                  "task_ms_p90": 1190.0,
+                  "task_ms_max": 1190.0,
+                  "skew_ratio_max_over_p50": 1.14
+                },
+                {
+                  "stage_id": 62,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 205,
+                  "executor_run_ms": 9144,
+                  "shuffle_read_bytes": 184165609,
+                  "shuffle_write_bytes": 13166,
+                  "task_ms_p50": 33.0,
+                  "task_ms_p90": 66.0,
+                  "task_ms_max": 303.0,
+                  "skew_ratio_max_over_p50": 9.18
+                },
+                {
+                  "stage_id": 66,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 5,
+                  "shuffle_read_bytes": 13166,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 5.0,
+                  "task_ms_p90": 5.0,
+                  "task_ms_max": 5.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "SortMergeJoin"
+                ],
+                "files_read": 76.0,
+                "bytes_read": 572207923.2,
+                "partitions_read": 72.0,
+                "aqe_skew": {
+                  "number of skewed partitions": 1.0,
+                  "number of skewed partition splits": 6.0
+                },
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 4.0,
+                    "size of files read": 24851251.2,
+                    "number of output rows": 1474612.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "skew_join:aqe_skew_join:2",
+              "result": [
+                16247790,
+                -8907769864628364628
+              ],
+              "wall_s": 4.635,
+              "jobs": 4,
+              "stages": 4,
+              "tasks": 217,
+              "executor_run_ms": 16503,
+              "input_bytes": 2470416,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 184178775,
+              "shuffle_write_bytes": 183165790,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 80,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 205,
+                "executor_run_ms": 9054,
+                "shuffle_read_bytes": 184165609,
+                "shuffle_write_bytes": 13166,
+                "task_ms_p50": 32.0,
+                "task_ms_p90": 66.0,
+                "task_ms_max": 272.0,
+                "skew_ratio_max_over_p50": 8.5
+              },
+              "per_stage": [
+                {
+                  "stage_id": 76,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 6544,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 143279895,
+                  "task_ms_p50": 1025.0,
+                  "task_ms_p90": 1156.0,
+                  "task_ms_max": 1156.0,
+                  "skew_ratio_max_over_p50": 1.13
+                },
+                {
+                  "stage_id": 77,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 4,
+                  "executor_run_ms": 899,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 39872729,
+                  "task_ms_p50": 229.0,
+                  "task_ms_p90": 229.0,
+                  "task_ms_max": 229.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 80,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 205,
+                  "executor_run_ms": 9054,
+                  "shuffle_read_bytes": 184165609,
+                  "shuffle_write_bytes": 13166,
+                  "task_ms_p50": 32.0,
+                  "task_ms_p90": 66.0,
+                  "task_ms_max": 272.0,
+                  "skew_ratio_max_over_p50": 8.5
+                },
+                {
+                  "stage_id": 84,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 6,
+                  "shuffle_read_bytes": 13166,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 6.0,
+                  "task_ms_p90": 6.0,
+                  "task_ms_max": 6.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "SortMergeJoin"
+                ],
+                "files_read": 76.0,
+                "bytes_read": 572207923.2,
+                "partitions_read": 72.0,
+                "aqe_skew": {
+                  "number of skewed partitions": 1.0,
+                  "number of skewed partition splits": 6.0
+                },
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 4.0,
+                    "size of files read": 24851251.2,
+                    "number of output rows": 1474612.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            }
+          ],
+          "best_wall_s": 4.635,
+          "wall_s_all": [
+            5.264,
+            4.885,
+            4.635
+          ],
+          "result": [
+            16247790,
+            -8907769864628364628
+          ]
+        },
+        "salted_no_aqe": {
+          "conf": {
+            "spark.sql.autoBroadcastJoinThreshold": "-1",
+            "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1",
+            "spark.sql.shuffle.partitions": "200",
+            "spark.sql.adaptive.enabled": "false"
+          },
+          "runs": [
+            {
+              "label": "skew_join:salted_no_aqe:0",
+              "result": [
+                16247790,
+                -8907769864628364628
+              ],
+              "wall_s": 8.812,
+              "jobs": 2,
+              "stages": 5,
+              "tasks": 215,
+              "executor_run_ms": 30336,
+              "input_bytes": 756144,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 206170819,
+              "shuffle_write_bytes": 206170819,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 52,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 200,
+                "executor_run_ms": 20169,
+                "shuffle_read_bytes": 206157944,
+                "shuffle_write_bytes": 12875,
+                "task_ms_p50": 80.0,
+                "task_ms_p90": 158.0,
+                "task_ms_max": 589.0,
+                "skew_ratio_max_over_p50": 7.36
+              },
+              "per_stage": [
+                {
+                  "stage_id": 49,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 3,
+                  "executor_run_ms": 42,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 13.0,
+                  "task_ms_p90": 17.0,
+                  "task_ms_max": 17.0,
+                  "skew_ratio_max_over_p50": 1.31
+                },
+                {
+                  "stage_id": 50,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 4,
+                  "executor_run_ms": 2733,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 40949597,
+                  "task_ms_p50": 698.0,
+                  "task_ms_p90": 722.0,
+                  "task_ms_max": 722.0,
+                  "skew_ratio_max_over_p50": 1.03
+                },
+                {
+                  "stage_id": 51,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 7376,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 165208347,
+                  "task_ms_p50": 1208.0,
+                  "task_ms_p90": 1475.0,
+                  "task_ms_max": 1475.0,
+                  "skew_ratio_max_over_p50": 1.22
+                },
+                {
+                  "stage_id": 52,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 200,
+                  "executor_run_ms": 20169,
+                  "shuffle_read_bytes": 206157944,
+                  "shuffle_write_bytes": 12875,
+                  "task_ms_p50": 80.0,
+                  "task_ms_p90": 158.0,
+                  "task_ms_max": 589.0,
+                  "skew_ratio_max_over_p50": 7.36
+                },
+                {
+                  "stage_id": 53,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 16,
+                  "shuffle_read_bytes": 12875,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 16.0,
+                  "task_ms_p90": 16.0,
+                  "task_ms_max": 16.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "BroadcastHashJoin",
+                  "SortMergeJoin"
+                ],
+                "files_read": 79.0,
+                "bytes_read": 572210176.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 4.0,
+                    "size of files read": 24851251.2,
+                    "number of output rows": 1474612.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 3.0,
+                    "size of files read": 2252.8,
+                    "number of output rows": 6.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "skew_join:salted_no_aqe:1",
+              "result": [
+                16247790,
+                -8907769864628364628
+              ],
+              "wall_s": 7.022,
+              "jobs": 2,
+              "stages": 5,
+              "tasks": 215,
+              "executor_run_ms": 24426,
+              "input_bytes": 756144,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 206170819,
+              "shuffle_write_bytes": 206170819,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 70,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 200,
+                "executor_run_ms": 14738,
+                "shuffle_read_bytes": 206157944,
+                "shuffle_write_bytes": 12875,
+                "task_ms_p50": 59.0,
+                "task_ms_p90": 114.0,
+                "task_ms_max": 176.0,
+                "skew_ratio_max_over_p50": 2.98
+              },
+              "per_stage": [
+                {
+                  "stage_id": 67,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 3,
+                  "executor_run_ms": 6,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 2.0,
+                  "task_ms_p90": 2.0,
+                  "task_ms_max": 2.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 68,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 4,
+                  "executor_run_ms": 1798,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 40949597,
+                  "task_ms_p50": 460.0,
+                  "task_ms_p90": 464.0,
+                  "task_ms_max": 464.0,
+                  "skew_ratio_max_over_p50": 1.01
+                },
+                {
+                  "stage_id": 69,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 7878,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 165208347,
+                  "task_ms_p50": 1342.0,
+                  "task_ms_p90": 1472.0,
+                  "task_ms_max": 1472.0,
+                  "skew_ratio_max_over_p50": 1.1
+                },
+                {
+                  "stage_id": 70,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 200,
+                  "executor_run_ms": 14738,
+                  "shuffle_read_bytes": 206157944,
+                  "shuffle_write_bytes": 12875,
+                  "task_ms_p50": 59.0,
+                  "task_ms_p90": 114.0,
+                  "task_ms_max": 176.0,
+                  "skew_ratio_max_over_p50": 2.98
+                },
+                {
+                  "stage_id": 71,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 6,
+                  "shuffle_read_bytes": 12875,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 6.0,
+                  "task_ms_p90": 6.0,
+                  "task_ms_max": 6.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "BroadcastHashJoin",
+                  "SortMergeJoin"
+                ],
+                "files_read": 79.0,
+                "bytes_read": 572210176.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 4.0,
+                    "size of files read": 24851251.2,
+                    "number of output rows": 1474612.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 3.0,
+                    "size of files read": 2252.8,
+                    "number of output rows": 6.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "skew_join:salted_no_aqe:2",
+              "result": [
+                16247790,
+                -8907769864628364628
+              ],
+              "wall_s": 6.925,
+              "jobs": 2,
+              "stages": 5,
+              "tasks": 215,
+              "executor_run_ms": 23882,
+              "input_bytes": 756144,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 206170819,
+              "shuffle_write_bytes": 206170819,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 88,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 200,
+                "executor_run_ms": 14990,
+                "shuffle_read_bytes": 206157944,
+                "shuffle_write_bytes": 12875,
+                "task_ms_p50": 60.0,
+                "task_ms_p90": 115.0,
+                "task_ms_max": 179.0,
+                "skew_ratio_max_over_p50": 2.98
+              },
+              "per_stage": [
+                {
+                  "stage_id": 85,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 3,
+                  "executor_run_ms": 6,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 2.0,
+                  "task_ms_p90": 2.0,
+                  "task_ms_max": 2.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 86,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 4,
+                  "executor_run_ms": 1302,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 40949597,
+                  "task_ms_p50": 329.0,
+                  "task_ms_p90": 341.0,
+                  "task_ms_max": 341.0,
+                  "skew_ratio_max_over_p50": 1.04
+                },
+                {
+                  "stage_id": 87,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 7579,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 165208347,
+                  "task_ms_p50": 1160.0,
+                  "task_ms_p90": 1284.0,
+                  "task_ms_max": 1284.0,
+                  "skew_ratio_max_over_p50": 1.11
+                },
+                {
+                  "stage_id": 88,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 200,
+                  "executor_run_ms": 14990,
+                  "shuffle_read_bytes": 206157944,
+                  "shuffle_write_bytes": 12875,
+                  "task_ms_p50": 60.0,
+                  "task_ms_p90": 115.0,
+                  "task_ms_max": 179.0,
+                  "skew_ratio_max_over_p50": 2.98
+                },
+                {
+                  "stage_id": 89,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 5,
+                  "shuffle_read_bytes": 12875,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 5.0,
+                  "task_ms_p90": 5.0,
+                  "task_ms_max": 5.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "BroadcastHashJoin",
+                  "SortMergeJoin"
+                ],
+                "files_read": 79.0,
+                "bytes_read": 572210176.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 4.0,
+                    "size of files read": 24851251.2,
+                    "number of output rows": 1474612.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 3.0,
+                    "size of files read": 2252.8,
+                    "number of output rows": 6.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            }
+          ],
+          "best_wall_s": 6.925,
+          "wall_s_all": [
+            8.812,
+            7.022,
+            6.925
+          ],
+          "result": [
+            16247790,
+            -8907769864628364628
+          ]
+        }
+      },
+      "speedup_aqe_vs_baseline": 1.04,
+      "speedup_salted_vs_baseline": 0.69
+    },
+    "broadcast_join": {
+      "question": "events JOIN top 20000 repos by activity",
+      "dim_rows": 20000,
+      "dim_bytes": 366118,
+      "variants": {
+        "sort_merge": {
+          "conf": {
+            "spark.sql.autoBroadcastJoinThreshold": "-1",
+            "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"
+          },
+          "runs": [
+            {
+              "label": "broadcast_join:sort_merge:0",
+              "result": [
+                6322456,
+                -343752013456306008
+              ],
+              "wall_s": 4.327,
+              "jobs": 4,
+              "stages": 4,
+              "tasks": 13,
+              "executor_run_ms": 14947,
+              "input_bytes": 2325498,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 157973186,
+              "shuffle_write_bytes": 157973186,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 99,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 4,
+                "executor_run_ms": 8051,
+                "shuffle_read_bytes": 157972930,
+                "shuffle_write_bytes": 256,
+                "task_ms_p50": 2004.0,
+                "task_ms_p90": 2098.0,
+                "task_ms_max": 2098.0,
+                "skew_ratio_max_over_p50": 1.05
+              },
+              "per_stage": [
+                {
+                  "stage_id": 95,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 132,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 790234,
+                  "task_ms_p50": 132.0,
+                  "task_ms_p90": 132.0,
+                  "task_ms_max": 132.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 96,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 6764,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 157182696,
+                  "task_ms_p50": 1102.0,
+                  "task_ms_p90": 1282.0,
+                  "task_ms_max": 1282.0,
+                  "skew_ratio_max_over_p50": 1.16
+                },
+                {
+                  "stage_id": 99,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 4,
+                  "executor_run_ms": 8051,
+                  "shuffle_read_bytes": 157972930,
+                  "shuffle_write_bytes": 256,
+                  "task_ms_p50": 2004.0,
+                  "task_ms_p90": 2098.0,
+                  "task_ms_max": 2098.0,
+                  "skew_ratio_max_over_p50": 1.05
+                },
+                {
+                  "stage_id": 103,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 0,
+                  "shuffle_read_bytes": 256,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 0.0,
+                  "task_ms_p90": 0.0,
+                  "task_ms_max": 0.0,
+                  "skew_ratio_max_over_p50": null
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "SortMergeJoin"
+                ],
+                "files_read": 73.0,
+                "bytes_read": 547722752.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 1.0,
+                    "size of files read": 366080.0,
+                    "number of output rows": 20000.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "broadcast_join:sort_merge:1",
+              "result": [
+                6322456,
+                -343752013456306008
+              ],
+              "wall_s": 4.722,
+              "jobs": 4,
+              "stages": 4,
+              "tasks": 13,
+              "executor_run_ms": 16717,
+              "input_bytes": 2325498,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 157973186,
+              "shuffle_write_bytes": 157973186,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 112,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 4,
+                "executor_run_ms": 9451,
+                "shuffle_read_bytes": 157972930,
+                "shuffle_write_bytes": 256,
+                "task_ms_p50": 2429.0,
+                "task_ms_p90": 2468.0,
+                "task_ms_max": 2468.0,
+                "skew_ratio_max_over_p50": 1.02
+              },
+              "per_stage": [
+                {
+                  "stage_id": 108,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 51,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 790234,
+                  "task_ms_p50": 51.0,
+                  "task_ms_p90": 51.0,
+                  "task_ms_max": 51.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 109,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 7215,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 157182696,
+                  "task_ms_p50": 1128.0,
+                  "task_ms_p90": 1286.0,
+                  "task_ms_max": 1286.0,
+                  "skew_ratio_max_over_p50": 1.14
+                },
+                {
+                  "stage_id": 112,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 4,
+                  "executor_run_ms": 9451,
+                  "shuffle_read_bytes": 157972930,
+                  "shuffle_write_bytes": 256,
+                  "task_ms_p50": 2429.0,
+                  "task_ms_p90": 2468.0,
+                  "task_ms_max": 2468.0,
+                  "skew_ratio_max_over_p50": 1.02
+                },
+                {
+                  "stage_id": 116,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 0,
+                  "shuffle_read_bytes": 256,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 0.0,
+                  "task_ms_p90": 0.0,
+                  "task_ms_max": 0.0,
+                  "skew_ratio_max_over_p50": null
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "SortMergeJoin"
+                ],
+                "files_read": 73.0,
+                "bytes_read": 547722752.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 1.0,
+                    "size of files read": 366080.0,
+                    "number of output rows": 20000.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "broadcast_join:sort_merge:2",
+              "result": [
+                6322456,
+                -343752013456306008
+              ],
+              "wall_s": 4.736,
+              "jobs": 4,
+              "stages": 4,
+              "tasks": 13,
+              "executor_run_ms": 16848,
+              "input_bytes": 2325498,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 157973186,
+              "shuffle_write_bytes": 157973186,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 125,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 4,
+                "executor_run_ms": 8462,
+                "shuffle_read_bytes": 157972930,
+                "shuffle_write_bytes": 256,
+                "task_ms_p50": 2168.0,
+                "task_ms_p90": 2237.0,
+                "task_ms_max": 2237.0,
+                "skew_ratio_max_over_p50": 1.03
+              },
+              "per_stage": [
+                {
+                  "stage_id": 121,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 8313,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 157182696,
+                  "task_ms_p50": 1417.0,
+                  "task_ms_p90": 1695.0,
+                  "task_ms_max": 1695.0,
+                  "skew_ratio_max_over_p50": 1.2
+                },
+                {
+                  "stage_id": 122,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 72,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 790234,
+                  "task_ms_p50": 72.0,
+                  "task_ms_p90": 72.0,
+                  "task_ms_max": 72.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 125,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 4,
+                  "executor_run_ms": 8462,
+                  "shuffle_read_bytes": 157972930,
+                  "shuffle_write_bytes": 256,
+                  "task_ms_p50": 2168.0,
+                  "task_ms_p90": 2237.0,
+                  "task_ms_max": 2237.0,
+                  "skew_ratio_max_over_p50": 1.03
+                },
+                {
+                  "stage_id": 129,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 1,
+                  "shuffle_read_bytes": 256,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 1.0,
+                  "task_ms_p90": 1.0,
+                  "task_ms_max": 1.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "SortMergeJoin"
+                ],
+                "files_read": 73.0,
+                "bytes_read": 547722752.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 1.0,
+                    "size of files read": 366080.0,
+                    "number of output rows": 20000.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            }
+          ],
+          "best_wall_s": 4.327,
+          "wall_s_all": [
+            4.327,
+            4.722,
+            4.736
+          ],
+          "result": [
+            6322456,
+            -343752013456306008
+          ]
+        },
+        "broadcast_hash": {
+          "conf": {
+            "spark.sql.autoBroadcastJoinThreshold": "-1",
+            "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"
+          },
+          "runs": [
+            {
+              "label": "broadcast_join:broadcast_hash:0",
+              "result": [
+                6322456,
+                -343752013456306008
+              ],
+              "wall_s": 1.355,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 9,
+              "executor_run_ms": 4113,
+              "input_bytes": 2325498,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 455,
+              "shuffle_write_bytes": 455,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 107,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 1,
+                "executor_run_ms": 8,
+                "shuffle_read_bytes": 455,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 8.0,
+                "task_ms_p90": 8.0,
+                "task_ms_max": 8.0,
+                "skew_ratio_max_over_p50": 1.0
+              },
+              "per_stage": [
+                {
+                  "stage_id": 104,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 24,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 24.0,
+                  "task_ms_p90": 24.0,
+                  "task_ms_max": 24.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 105,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 4081,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 455,
+                  "task_ms_p50": 747.0,
+                  "task_ms_p90": 844.0,
+                  "task_ms_max": 844.0,
+                  "skew_ratio_max_over_p50": 1.13
+                },
+                {
+                  "stage_id": 107,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 8,
+                  "shuffle_read_bytes": 455,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 8.0,
+                  "task_ms_p90": 8.0,
+                  "task_ms_max": 8.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "BroadcastHashJoin"
+                ],
+                "files_read": 73.0,
+                "bytes_read": 547722752.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 1.0,
+                    "size of files read": 366080.0,
+                    "number of output rows": 20000.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "broadcast_join:broadcast_hash:1",
+              "result": [
+                6322456,
+                -343752013456306008
+              ],
+              "wall_s": 0.92,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 9,
+              "executor_run_ms": 2570,
+              "input_bytes": 2325498,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 455,
+              "shuffle_write_bytes": 455,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 120,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 1,
+                "executor_run_ms": 1,
+                "shuffle_read_bytes": 455,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 1.0,
+                "task_ms_p90": 1.0,
+                "task_ms_max": 1.0,
+                "skew_ratio_max_over_p50": 1.0
+              },
+              "per_stage": [
+                {
+                  "stage_id": 117,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 16,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 16.0,
+                  "task_ms_p90": 16.0,
+                  "task_ms_max": 16.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 118,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 2553,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 455,
+                  "task_ms_p50": 395.0,
+                  "task_ms_p90": 467.0,
+                  "task_ms_max": 467.0,
+                  "skew_ratio_max_over_p50": 1.18
+                },
+                {
+                  "stage_id": 120,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 1,
+                  "shuffle_read_bytes": 455,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 1.0,
+                  "task_ms_p90": 1.0,
+                  "task_ms_max": 1.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "BroadcastHashJoin"
+                ],
+                "files_read": 73.0,
+                "bytes_read": 547722752.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 1.0,
+                    "size of files read": 366080.0,
+                    "number of output rows": 20000.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "broadcast_join:broadcast_hash:2",
+              "result": [
+                6322456,
+                -343752013456306008
+              ],
+              "wall_s": 0.926,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 9,
+              "executor_run_ms": 2618,
+              "input_bytes": 2325498,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 455,
+              "shuffle_write_bytes": 455,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 133,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 1,
+                "executor_run_ms": 1,
+                "shuffle_read_bytes": 455,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 1.0,
+                "task_ms_p90": 1.0,
+                "task_ms_max": 1.0,
+                "skew_ratio_max_over_p50": 1.0
+              },
+              "per_stage": [
+                {
+                  "stage_id": 130,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 13,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 13.0,
+                  "task_ms_p90": 13.0,
+                  "task_ms_max": 13.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 131,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 2604,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 455,
+                  "task_ms_p50": 391.0,
+                  "task_ms_p90": 461.0,
+                  "task_ms_max": 461.0,
+                  "skew_ratio_max_over_p50": 1.18
+                },
+                {
+                  "stage_id": 133,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 1,
+                  "shuffle_read_bytes": 455,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 1.0,
+                  "task_ms_p90": 1.0,
+                  "task_ms_max": 1.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [
+                  "BroadcastHashJoin"
+                ],
+                "files_read": 73.0,
+                "bytes_read": 547722752.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 1.0,
+                    "size of files read": 366080.0,
+                    "number of output rows": 20000.0
+                  },
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            }
+          ],
+          "best_wall_s": 0.92,
+          "wall_s_all": [
+            1.355,
+            0.92,
+            0.926
+          ],
+          "result": [
+            6322456,
+            -343752013456306008
+          ]
+        }
+      },
+      "speedup_broadcast_vs_sort_merge": 4.7
+    },
+    "small_files": {
+      "question": "write silver partitioned by date/hour after a shuffle, then read it back",
+      "target_file_mb": 128,
+      "bytes_per_row": 33.7,
+      "max_records_per_file": 3799244,
+      "layouts": {
+        "naive": {
+          "files": 14400,
+          "bytes": 1018335640,
+          "partitions": 72,
+          "avg_file_mb": 0.071,
+          "median_file_mb": 0.071,
+          "max_file_mb": 0.09,
+          "files_under_1mb": 14400
+        },
+        "compact": {
+          "files": 72,
+          "bytes": 547407932,
+          "partitions": 72,
+          "avg_file_mb": 7.603,
+          "median_file_mb": 7.472,
+          "max_file_mb": 10.103,
+          "files_under_1mb": 0
+        }
+      },
+      "writes": {
+        "naive": {
+          "best_wall_s": 164.638,
+          "runs": [
+            {
+              "label": "small_files:write_naive:0",
+              "wall_s": 170.373,
+              "jobs": 2,
+              "stages": 2,
+              "tasks": 207,
+              "executor_run_ms": 640504,
+              "input_bytes": 693120,
+              "output_bytes": 1018335640,
+              "shuffle_read_bytes": 2038809229,
+              "shuffle_write_bytes": 2038809229,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 142,
+                "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                "tasks": 200,
+                "executor_run_ms": 558697,
+                "shuffle_read_bytes": 2038809229,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 2699.0,
+                "task_ms_p90": 3079.0,
+                "task_ms_max": 4706.0,
+                "skew_ratio_max_over_p50": 1.74
+              },
+              "per_stage": [
+                {
+                  "stage_id": 140,
+                  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                  "tasks": 7,
+                  "executor_run_ms": 81807,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 2038809229,
+                  "task_ms_p50": 13667.0,
+                  "task_ms_p90": 16286.0,
+                  "task_ms_max": 16286.0,
+                  "skew_ratio_max_over_p50": 1.19
+                },
+                {
+                  "stage_id": 142,
+                  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                  "tasks": 200,
+                  "executor_run_ms": 558697,
+                  "shuffle_read_bytes": 2038809229,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 2699.0,
+                  "task_ms_p90": 3079.0,
+                  "task_ms_max": 4706.0,
+                  "skew_ratio_max_over_p50": 1.74
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 72.0,
+                "bytes_read": 547356672.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "small_files:write_naive:1",
+              "wall_s": 164.638,
+              "jobs": 2,
+              "stages": 2,
+              "tasks": 207,
+              "executor_run_ms": 605575,
+              "input_bytes": 693120,
+              "output_bytes": 1018335640,
+              "shuffle_read_bytes": 2038809229,
+              "shuffle_write_bytes": 2038809229,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 148,
+                "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                "tasks": 200,
+                "executor_run_ms": 534291,
+                "shuffle_read_bytes": 2038809229,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 2648.0,
+                "task_ms_p90": 2802.0,
+                "task_ms_max": 3021.0,
+                "skew_ratio_max_over_p50": 1.14
+              },
+              "per_stage": [
+                {
+                  "stage_id": 146,
+                  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                  "tasks": 7,
+                  "executor_run_ms": 71284,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 2038809229,
+                  "task_ms_p50": 12437.0,
+                  "task_ms_p90": 12849.0,
+                  "task_ms_max": 12849.0,
+                  "skew_ratio_max_over_p50": 1.03
+                },
+                {
+                  "stage_id": 148,
+                  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                  "tasks": 200,
+                  "executor_run_ms": 534291,
+                  "shuffle_read_bytes": 2038809229,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 2648.0,
+                  "task_ms_p90": 2802.0,
+                  "task_ms_max": 3021.0,
+                  "skew_ratio_max_over_p50": 1.14
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 72.0,
+                "bytes_read": 547356672.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "small_files:write_naive:2",
+              "wall_s": 169.668,
+              "jobs": 2,
+              "stages": 2,
+              "tasks": 207,
+              "executor_run_ms": 628043,
+              "input_bytes": 693120,
+              "output_bytes": 1018335640,
+              "shuffle_read_bytes": 2038809229,
+              "shuffle_write_bytes": 2038809229,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 154,
+                "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                "tasks": 200,
+                "executor_run_ms": 555983,
+                "shuffle_read_bytes": 2038809229,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 2751.0,
+                "task_ms_p90": 2901.0,
+                "task_ms_max": 3275.0,
+                "skew_ratio_max_over_p50": 1.19
+              },
+              "per_stage": [
+                {
+                  "stage_id": 152,
+                  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                  "tasks": 7,
+                  "executor_run_ms": 72060,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 2038809229,
+                  "task_ms_p50": 12035.0,
+                  "task_ms_p90": 13939.0,
+                  "task_ms_max": 13939.0,
+                  "skew_ratio_max_over_p50": 1.16
+                },
+                {
+                  "stage_id": 154,
+                  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                  "tasks": 200,
+                  "executor_run_ms": 555983,
+                  "shuffle_read_bytes": 2038809229,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 2751.0,
+                  "task_ms_p90": 2901.0,
+                  "task_ms_max": 3275.0,
+                  "skew_ratio_max_over_p50": 1.19
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 72.0,
+                "bytes_read": 547356672.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "compact": {
+          "best_wall_s": 42.344,
+          "runs": [
+            {
+              "label": "small_files:write_compact:0",
+              "wall_s": 42.344,
+              "jobs": 2,
+              "stages": 2,
+              "tasks": 45,
+              "executor_run_ms": 156461,
+              "input_bytes": 693120,
+              "output_bytes": 547407932,
+              "shuffle_read_bytes": 1856726359,
+              "shuffle_write_bytes": 1856726359,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 145,
+                "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                "tasks": 38,
+                "executor_run_ms": 111576,
+                "shuffle_read_bytes": 1856726359,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 3088.0,
+                "task_ms_p90": 3576.0,
+                "task_ms_max": 3907.0,
+                "skew_ratio_max_over_p50": 1.27
+              },
+              "per_stage": [
+                {
+                  "stage_id": 143,
+                  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                  "tasks": 7,
+                  "executor_run_ms": 44885,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 1856726359,
+                  "task_ms_p50": 7355.0,
+                  "task_ms_p90": 8647.0,
+                  "task_ms_max": 8647.0,
+                  "skew_ratio_max_over_p50": 1.18
+                },
+                {
+                  "stage_id": 145,
+                  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                  "tasks": 38,
+                  "executor_run_ms": 111576,
+                  "shuffle_read_bytes": 1856726359,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 3088.0,
+                  "task_ms_p90": 3576.0,
+                  "task_ms_max": 3907.0,
+                  "skew_ratio_max_over_p50": 1.27
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 72.0,
+                "bytes_read": 547356672.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "small_files:write_compact:1",
+              "wall_s": 42.931,
+              "jobs": 2,
+              "stages": 2,
+              "tasks": 45,
+              "executor_run_ms": 159681,
+              "input_bytes": 693120,
+              "output_bytes": 547407932,
+              "shuffle_read_bytes": 1856726359,
+              "shuffle_write_bytes": 1856726359,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 151,
+                "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                "tasks": 38,
+                "executor_run_ms": 114911,
+                "shuffle_read_bytes": 1856726359,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 3169.0,
+                "task_ms_p90": 3575.0,
+                "task_ms_max": 3994.0,
+                "skew_ratio_max_over_p50": 1.26
+              },
+              "per_stage": [
+                {
+                  "stage_id": 149,
+                  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                  "tasks": 7,
+                  "executor_run_ms": 44770,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 1856726359,
+                  "task_ms_p50": 7312.0,
+                  "task_ms_p90": 8470.0,
+                  "task_ms_max": 8470.0,
+                  "skew_ratio_max_over_p50": 1.16
+                },
+                {
+                  "stage_id": 151,
+                  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                  "tasks": 38,
+                  "executor_run_ms": 114911,
+                  "shuffle_read_bytes": 1856726359,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 3169.0,
+                  "task_ms_p90": 3575.0,
+                  "task_ms_max": 3994.0,
+                  "skew_ratio_max_over_p50": 1.26
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 72.0,
+                "bytes_read": 547356672.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "small_files:write_compact:2",
+              "wall_s": 44.611,
+              "jobs": 2,
+              "stages": 2,
+              "tasks": 45,
+              "executor_run_ms": 163983,
+              "input_bytes": 693120,
+              "output_bytes": 547407932,
+              "shuffle_read_bytes": 1856726359,
+              "shuffle_write_bytes": 1856726359,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 157,
+                "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                "tasks": 38,
+                "executor_run_ms": 115169,
+                "shuffle_read_bytes": 1856726359,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 3199.0,
+                "task_ms_p90": 3591.0,
+                "task_ms_max": 3967.0,
+                "skew_ratio_max_over_p50": 1.24
+              },
+              "per_stage": [
+                {
+                  "stage_id": 155,
+                  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                  "tasks": 7,
+                  "executor_run_ms": 48814,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 1856726359,
+                  "task_ms_p50": 8715.0,
+                  "task_ms_p90": 9078.0,
+                  "task_ms_max": 9078.0,
+                  "skew_ratio_max_over_p50": 1.04
+                },
+                {
+                  "stage_id": 157,
+                  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+                  "tasks": 38,
+                  "executor_run_ms": 115169,
+                  "shuffle_read_bytes": 1856726359,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 3199.0,
+                  "task_ms_p90": 3591.0,
+                  "task_ms_max": 3967.0,
+                  "skew_ratio_max_over_p50": 1.24
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 72.0,
+                "bytes_read": 547356672.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "reads": {
+        "naive": {
+          "conf": {},
+          "runs": [
+            {
+              "label": "small_files_read:naive:0",
+              "result": [
+                [
+                  "CommitCommentEvent",
+                  10772
+                ],
+                [
+                  "CreateEvent",
+                  1800393
+                ],
+                [
+                  "DeleteEvent",
+                  424530
+                ],
+                [
+                  "ForkEvent",
+                  151551
+                ],
+                [
+                  "GollumEvent",
+                  18171
+                ],
+                [
+                  "IssueCommentEvent",
+                  672641
+                ],
+                [
+                  "IssuesEvent",
+                  268017
+                ],
+                [
+                  "MemberEvent",
+                  48316
+                ],
+                [
+                  "PublicEvent",
+                  55528
+                ],
+                [
+                  "PullRequestEvent",
+                  1086348
+                ],
+                [
+                  "PullRequestReviewCommentEvent",
+                  241848
+                ],
+                [
+                  "PullRequestReviewEvent",
+                  394906
+                ],
+                [
+                  "PushEvent",
+                  10349365
+                ],
+                [
+                  "ReleaseEvent",
+                  93320
+                ],
+                [
+                  "WatchEvent",
+                  632084
+                ]
+              ],
+              "wall_s": 9.654,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 452,
+              "executor_run_ms": 31806,
+              "input_bytes": 84151380,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 561528,
+              "shuffle_write_bytes": 561528,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 161,
+                "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                "tasks": 1,
+                "executor_run_ms": 48,
+                "shuffle_read_bytes": 561528,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 48.0,
+                "task_ms_p90": 48.0,
+                "task_ms_max": 48.0,
+                "skew_ratio_max_over_p50": 1.0
+              },
+              "per_stage": [
+                {
+                  "stage_id": 158,
+                  "name": "parquet at NativeMethodAccessorImpl.java:0",
+                  "tasks": 1,
+                  "executor_run_ms": 2,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 2.0,
+                  "task_ms_p90": 2.0,
+                  "task_ms_max": 2.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 159,
+                  "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                  "tasks": 450,
+                  "executor_run_ms": 31756,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 561528,
+                  "task_ms_p50": 62.0,
+                  "task_ms_p90": 100.0,
+                  "task_ms_max": 189.0,
+                  "skew_ratio_max_over_p50": 3.05
+                },
+                {
+                  "stage_id": 161,
+                  "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                  "tasks": 1,
+                  "executor_run_ms": 48,
+                  "shuffle_read_bytes": 561528,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 48.0,
+                  "task_ms_p90": 48.0,
+                  "task_ms_max": 48.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 14400.0,
+                "bytes_read": 1018377011.2,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 14400.0,
+                    "size of files read": 1018377011.2,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "small_files_read:naive:1",
+              "result": [
+                [
+                  "CommitCommentEvent",
+                  10772
+                ],
+                [
+                  "CreateEvent",
+                  1800393
+                ],
+                [
+                  "DeleteEvent",
+                  424530
+                ],
+                [
+                  "ForkEvent",
+                  151551
+                ],
+                [
+                  "GollumEvent",
+                  18171
+                ],
+                [
+                  "IssueCommentEvent",
+                  672641
+                ],
+                [
+                  "IssuesEvent",
+                  268017
+                ],
+                [
+                  "MemberEvent",
+                  48316
+                ],
+                [
+                  "PublicEvent",
+                  55528
+                ],
+                [
+                  "PullRequestEvent",
+                  1086348
+                ],
+                [
+                  "PullRequestReviewCommentEvent",
+                  241848
+                ],
+                [
+                  "PullRequestReviewEvent",
+                  394906
+                ],
+                [
+                  "PushEvent",
+                  10349365
+                ],
+                [
+                  "ReleaseEvent",
+                  93320
+                ],
+                [
+                  "WatchEvent",
+                  632084
+                ]
+              ],
+              "wall_s": 8.011,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 452,
+              "executor_run_ms": 26347,
+              "input_bytes": 84151380,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 561528,
+              "shuffle_write_bytes": 561528,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 169,
+                "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                "tasks": 1,
+                "executor_run_ms": 36,
+                "shuffle_read_bytes": 561528,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 36.0,
+                "task_ms_p90": 36.0,
+                "task_ms_max": 36.0,
+                "skew_ratio_max_over_p50": 1.0
+              },
+              "per_stage": [
+                {
+                  "stage_id": 166,
+                  "name": "parquet at NativeMethodAccessorImpl.java:0",
+                  "tasks": 1,
+                  "executor_run_ms": 2,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 2.0,
+                  "task_ms_p90": 2.0,
+                  "task_ms_max": 2.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 167,
+                  "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                  "tasks": 450,
+                  "executor_run_ms": 26309,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 561528,
+                  "task_ms_p50": 52.0,
+                  "task_ms_p90": 69.0,
+                  "task_ms_max": 172.0,
+                  "skew_ratio_max_over_p50": 3.31
+                },
+                {
+                  "stage_id": 169,
+                  "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                  "tasks": 1,
+                  "executor_run_ms": 36,
+                  "shuffle_read_bytes": 561528,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 36.0,
+                  "task_ms_p90": 36.0,
+                  "task_ms_max": 36.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 14400.0,
+                "bytes_read": 1018377011.2,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 14400.0,
+                    "size of files read": 1018377011.2,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "small_files_read:naive:2",
+              "result": [
+                [
+                  "CommitCommentEvent",
+                  10772
+                ],
+                [
+                  "CreateEvent",
+                  1800393
+                ],
+                [
+                  "DeleteEvent",
+                  424530
+                ],
+                [
+                  "ForkEvent",
+                  151551
+                ],
+                [
+                  "GollumEvent",
+                  18171
+                ],
+                [
+                  "IssueCommentEvent",
+                  672641
+                ],
+                [
+                  "IssuesEvent",
+                  268017
+                ],
+                [
+                  "MemberEvent",
+                  48316
+                ],
+                [
+                  "PublicEvent",
+                  55528
+                ],
+                [
+                  "PullRequestEvent",
+                  1086348
+                ],
+                [
+                  "PullRequestReviewCommentEvent",
+                  241848
+                ],
+                [
+                  "PullRequestReviewEvent",
+                  394906
+                ],
+                [
+                  "PushEvent",
+                  10349365
+                ],
+                [
+                  "ReleaseEvent",
+                  93320
+                ],
+                [
+                  "WatchEvent",
+                  632084
+                ]
+              ],
+              "wall_s": 7.783,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 452,
+              "executor_run_ms": 25500,
+              "input_bytes": 84151380,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 561528,
+              "shuffle_write_bytes": 561528,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 177,
+                "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                "tasks": 1,
+                "executor_run_ms": 35,
+                "shuffle_read_bytes": 561528,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 35.0,
+                "task_ms_p90": 35.0,
+                "task_ms_max": 35.0,
+                "skew_ratio_max_over_p50": 1.0
+              },
+              "per_stage": [
+                {
+                  "stage_id": 174,
+                  "name": "parquet at NativeMethodAccessorImpl.java:0",
+                  "tasks": 1,
+                  "executor_run_ms": 1,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 1.0,
+                  "task_ms_p90": 1.0,
+                  "task_ms_max": 1.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 175,
+                  "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                  "tasks": 450,
+                  "executor_run_ms": 25464,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 561528,
+                  "task_ms_p50": 51.0,
+                  "task_ms_p90": 63.0,
+                  "task_ms_max": 165.0,
+                  "skew_ratio_max_over_p50": 3.24
+                },
+                {
+                  "stage_id": 177,
+                  "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                  "tasks": 1,
+                  "executor_run_ms": 35,
+                  "shuffle_read_bytes": 561528,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 35.0,
+                  "task_ms_p90": 35.0,
+                  "task_ms_max": 35.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 14400.0,
+                "bytes_read": 1018377011.2,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 14400.0,
+                    "size of files read": 1018377011.2,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            }
+          ],
+          "best_wall_s": 7.783,
+          "wall_s_all": [
+            9.654,
+            8.011,
+            7.783
+          ],
+          "result": [
+            [
+              "CommitCommentEvent",
+              10772
+            ],
+            [
+              "CreateEvent",
+              1800393
+            ],
+            [
+              "DeleteEvent",
+              424530
+            ],
+            [
+              "ForkEvent",
+              151551
+            ],
+            [
+              "GollumEvent",
+              18171
+            ],
+            [
+              "IssueCommentEvent",
+              672641
+            ],
+            [
+              "IssuesEvent",
+              268017
+            ],
+            [
+              "MemberEvent",
+              48316
+            ],
+            [
+              "PublicEvent",
+              55528
+            ],
+            [
+              "PullRequestEvent",
+              1086348
+            ],
+            [
+              "PullRequestReviewCommentEvent",
+              241848
+            ],
+            [
+              "PullRequestReviewEvent",
+              394906
+            ],
+            [
+              "PushEvent",
+              10349365
+            ],
+            [
+              "ReleaseEvent",
+              93320
+            ],
+            [
+              "WatchEvent",
+              632084
+            ]
+          ]
+        },
+        "compact": {
+          "conf": {},
+          "runs": [
+            {
+              "label": "small_files_read:compact:0",
+              "result": [
+                [
+                  "CommitCommentEvent",
+                  10772
+                ],
+                [
+                  "CreateEvent",
+                  1800393
+                ],
+                [
+                  "DeleteEvent",
+                  424530
+                ],
+                [
+                  "ForkEvent",
+                  151551
+                ],
+                [
+                  "GollumEvent",
+                  18171
+                ],
+                [
+                  "IssueCommentEvent",
+                  672641
+                ],
+                [
+                  "IssuesEvent",
+                  268017
+                ],
+                [
+                  "MemberEvent",
+                  48316
+                ],
+                [
+                  "PublicEvent",
+                  55528
+                ],
+                [
+                  "PullRequestEvent",
+                  1086348
+                ],
+                [
+                  "PullRequestReviewCommentEvent",
+                  241848
+                ],
+                [
+                  "PullRequestReviewEvent",
+                  394906
+                ],
+                [
+                  "PushEvent",
+                  10349365
+                ],
+                [
+                  "ReleaseEvent",
+                  93320
+                ],
+                [
+                  "WatchEvent",
+                  632084
+                ]
+              ],
+              "wall_s": 0.687,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 9,
+              "executor_run_ms": 1781,
+              "input_bytes": 693664,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 8818,
+              "shuffle_write_bytes": 8818,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 165,
+                "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                "tasks": 1,
+                "executor_run_ms": 1,
+                "shuffle_read_bytes": 8818,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 1.0,
+                "task_ms_p90": 1.0,
+                "task_ms_max": 1.0,
+                "skew_ratio_max_over_p50": 1.0
+              },
+              "per_stage": [
+                {
+                  "stage_id": 162,
+                  "name": "parquet at NativeMethodAccessorImpl.java:0",
+                  "tasks": 1,
+                  "executor_run_ms": 2,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 2.0,
+                  "task_ms_p90": 2.0,
+                  "task_ms_max": 2.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 163,
+                  "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                  "tasks": 7,
+                  "executor_run_ms": 1778,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 8818,
+                  "task_ms_p50": 316.0,
+                  "task_ms_p90": 347.0,
+                  "task_ms_max": 347.0,
+                  "skew_ratio_max_over_p50": 1.1
+                },
+                {
+                  "stage_id": 165,
+                  "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                  "tasks": 1,
+                  "executor_run_ms": 1,
+                  "shuffle_read_bytes": 8818,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 1.0,
+                  "task_ms_p90": 1.0,
+                  "task_ms_max": 1.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 72.0,
+                "bytes_read": 547356672.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "small_files_read:compact:1",
+              "result": [
+                [
+                  "CommitCommentEvent",
+                  10772
+                ],
+                [
+                  "CreateEvent",
+                  1800393
+                ],
+                [
+                  "DeleteEvent",
+                  424530
+                ],
+                [
+                  "ForkEvent",
+                  151551
+                ],
+                [
+                  "GollumEvent",
+                  18171
+                ],
+                [
+                  "IssueCommentEvent",
+                  672641
+                ],
+                [
+                  "IssuesEvent",
+                  268017
+                ],
+                [
+                  "MemberEvent",
+                  48316
+                ],
+                [
+                  "PublicEvent",
+                  55528
+                ],
+                [
+                  "PullRequestEvent",
+                  1086348
+                ],
+                [
+                  "PullRequestReviewCommentEvent",
+                  241848
+                ],
+                [
+                  "PullRequestReviewEvent",
+                  394906
+                ],
+                [
+                  "PushEvent",
+                  10349365
+                ],
+                [
+                  "ReleaseEvent",
+                  93320
+                ],
+                [
+                  "WatchEvent",
+                  632084
+                ]
+              ],
+              "wall_s": 0.666,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 9,
+              "executor_run_ms": 1810,
+              "input_bytes": 693664,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 8818,
+              "shuffle_write_bytes": 8818,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 173,
+                "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                "tasks": 1,
+                "executor_run_ms": 2,
+                "shuffle_read_bytes": 8818,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 2.0,
+                "task_ms_p90": 2.0,
+                "task_ms_max": 2.0,
+                "skew_ratio_max_over_p50": 1.0
+              },
+              "per_stage": [
+                {
+                  "stage_id": 170,
+                  "name": "parquet at NativeMethodAccessorImpl.java:0",
+                  "tasks": 1,
+                  "executor_run_ms": 1,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 1.0,
+                  "task_ms_p90": 1.0,
+                  "task_ms_max": 1.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 171,
+                  "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                  "tasks": 7,
+                  "executor_run_ms": 1807,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 8818,
+                  "task_ms_p50": 254.0,
+                  "task_ms_p90": 368.0,
+                  "task_ms_max": 368.0,
+                  "skew_ratio_max_over_p50": 1.45
+                },
+                {
+                  "stage_id": 173,
+                  "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                  "tasks": 1,
+                  "executor_run_ms": 2,
+                  "shuffle_read_bytes": 8818,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 2.0,
+                  "task_ms_p90": 2.0,
+                  "task_ms_max": 2.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 72.0,
+                "bytes_read": 547356672.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "small_files_read:compact:2",
+              "result": [
+                [
+                  "CommitCommentEvent",
+                  10772
+                ],
+                [
+                  "CreateEvent",
+                  1800393
+                ],
+                [
+                  "DeleteEvent",
+                  424530
+                ],
+                [
+                  "ForkEvent",
+                  151551
+                ],
+                [
+                  "GollumEvent",
+                  18171
+                ],
+                [
+                  "IssueCommentEvent",
+                  672641
+                ],
+                [
+                  "IssuesEvent",
+                  268017
+                ],
+                [
+                  "MemberEvent",
+                  48316
+                ],
+                [
+                  "PublicEvent",
+                  55528
+                ],
+                [
+                  "PullRequestEvent",
+                  1086348
+                ],
+                [
+                  "PullRequestReviewCommentEvent",
+                  241848
+                ],
+                [
+                  "PullRequestReviewEvent",
+                  394906
+                ],
+                [
+                  "PushEvent",
+                  10349365
+                ],
+                [
+                  "ReleaseEvent",
+                  93320
+                ],
+                [
+                  "WatchEvent",
+                  632084
+                ]
+              ],
+              "wall_s": 0.684,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 9,
+              "executor_run_ms": 1871,
+              "input_bytes": 693664,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 8818,
+              "shuffle_write_bytes": 8818,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 181,
+                "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                "tasks": 1,
+                "executor_run_ms": 2,
+                "shuffle_read_bytes": 8818,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 2.0,
+                "task_ms_p90": 2.0,
+                "task_ms_max": 2.0,
+                "skew_ratio_max_over_p50": 1.0
+              },
+              "per_stage": [
+                {
+                  "stage_id": 178,
+                  "name": "parquet at NativeMethodAccessorImpl.java:0",
+                  "tasks": 1,
+                  "executor_run_ms": 2,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 2.0,
+                  "task_ms_p90": 2.0,
+                  "task_ms_max": 2.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 179,
+                  "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                  "tasks": 7,
+                  "executor_run_ms": 1867,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 8818,
+                  "task_ms_p50": 321.0,
+                  "task_ms_p90": 371.0,
+                  "task_ms_max": 371.0,
+                  "skew_ratio_max_over_p50": 1.16
+                },
+                {
+                  "stage_id": 181,
+                  "name": "collect at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/",
+                  "tasks": 1,
+                  "executor_run_ms": 2,
+                  "shuffle_read_bytes": 8818,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 2.0,
+                  "task_ms_p90": 2.0,
+                  "task_ms_max": 2.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 72.0,
+                "bytes_read": 547356672.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            }
+          ],
+          "best_wall_s": 0.666,
+          "wall_s_all": [
+            0.687,
+            0.666,
+            0.684
+          ],
+          "result": [
+            [
+              "CommitCommentEvent",
+              10772
+            ],
+            [
+              "CreateEvent",
+              1800393
+            ],
+            [
+              "DeleteEvent",
+              424530
+            ],
+            [
+              "ForkEvent",
+              151551
+            ],
+            [
+              "GollumEvent",
+              18171
+            ],
+            [
+              "IssueCommentEvent",
+              672641
+            ],
+            [
+              "IssuesEvent",
+              268017
+            ],
+            [
+              "MemberEvent",
+              48316
+            ],
+            [
+              "PublicEvent",
+              55528
+            ],
+            [
+              "PullRequestEvent",
+              1086348
+            ],
+            [
+              "PullRequestReviewCommentEvent",
+              241848
+            ],
+            [
+              "PullRequestReviewEvent",
+              394906
+            ],
+            [
+              "PushEvent",
+              10349365
+            ],
+            [
+              "ReleaseEvent",
+              93320
+            ],
+            [
+              "WatchEvent",
+              632084
+            ]
+          ]
+        }
+      },
+      "speedup_read_compact_vs_naive": 11.69,
+      "file_count_reduction": 200.0
+    },
+    "partition_pruning": {
+      "question": "count events in one hour (2025-01-14 12:00 UTC)",
+      "variants": {
+        "timestamp_filter": {
+          "conf": {},
+          "runs": [
+            {
+              "label": "partition_pruning:timestamp_filter:0",
+              "result": [
+                297542,
+                -2747615813885047790
+              ],
+              "wall_s": 0.728,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 9,
+              "executor_run_ms": 1667,
+              "input_bytes": 693120,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 407,
+              "shuffle_write_bytes": 407,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 189,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 1,
+                "executor_run_ms": 7,
+                "shuffle_read_bytes": 407,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 7.0,
+                "task_ms_p90": 7.0,
+                "task_ms_max": 7.0,
+                "skew_ratio_max_over_p50": 1.0
+              },
+              "per_stage": [
+                {
+                  "stage_id": 186,
+                  "name": "parquet at NativeMethodAccessorImpl.java:0",
+                  "tasks": 1,
+                  "executor_run_ms": 1,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 1.0,
+                  "task_ms_p90": 1.0,
+                  "task_ms_max": 1.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 187,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 1659,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 407,
+                  "task_ms_p50": 287.0,
+                  "task_ms_p90": 373.0,
+                  "task_ms_max": 373.0,
+                  "skew_ratio_max_over_p50": 1.3
+                },
+                {
+                  "stage_id": 189,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 7,
+                  "shuffle_read_bytes": 407,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 7.0,
+                  "task_ms_p90": 7.0,
+                  "task_ms_max": 7.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 72.0,
+                "bytes_read": 547356672.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "partition_pruning:timestamp_filter:1",
+              "result": [
+                297542,
+                -2747615813885047790
+              ],
+              "wall_s": 0.553,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 9,
+              "executor_run_ms": 1452,
+              "input_bytes": 693120,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 407,
+              "shuffle_write_bytes": 407,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 197,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 1,
+                "executor_run_ms": 1,
+                "shuffle_read_bytes": 407,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 1.0,
+                "task_ms_p90": 1.0,
+                "task_ms_max": 1.0,
+                "skew_ratio_max_over_p50": 1.0
+              },
+              "per_stage": [
+                {
+                  "stage_id": 194,
+                  "name": "parquet at NativeMethodAccessorImpl.java:0",
+                  "tasks": 1,
+                  "executor_run_ms": 1,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 1.0,
+                  "task_ms_p90": 1.0,
+                  "task_ms_max": 1.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 195,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 1450,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 407,
+                  "task_ms_p50": 241.0,
+                  "task_ms_p90": 280.0,
+                  "task_ms_max": 280.0,
+                  "skew_ratio_max_over_p50": 1.16
+                },
+                {
+                  "stage_id": 197,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 1,
+                  "shuffle_read_bytes": 407,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 1.0,
+                  "task_ms_p90": 1.0,
+                  "task_ms_max": 1.0,
+                  "skew_ratio_max_over_p50": 1.0
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 72.0,
+                "bytes_read": 547356672.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "partition_pruning:timestamp_filter:2",
+              "result": [
+                297542,
+                -2747615813885047790
+              ],
+              "wall_s": 0.498,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 9,
+              "executor_run_ms": 927,
+              "input_bytes": 693120,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 407,
+              "shuffle_write_bytes": 407,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 205,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 1,
+                "executor_run_ms": 0,
+                "shuffle_read_bytes": 407,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 0.0,
+                "task_ms_p90": 0.0,
+                "task_ms_max": 0.0,
+                "skew_ratio_max_over_p50": null
+              },
+              "per_stage": [
+                {
+                  "stage_id": 202,
+                  "name": "parquet at NativeMethodAccessorImpl.java:0",
+                  "tasks": 1,
+                  "executor_run_ms": 10,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 10.0,
+                  "task_ms_p90": 10.0,
+                  "task_ms_max": 10.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 203,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 7,
+                  "executor_run_ms": 917,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 407,
+                  "task_ms_p50": 151.0,
+                  "task_ms_p90": 164.0,
+                  "task_ms_max": 164.0,
+                  "skew_ratio_max_over_p50": 1.09
+                },
+                {
+                  "stage_id": 205,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 0,
+                  "shuffle_read_bytes": 407,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 0.0,
+                  "task_ms_p90": 0.0,
+                  "task_ms_max": 0.0,
+                  "skew_ratio_max_over_p50": null
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 72.0,
+                "bytes_read": 547356672.0,
+                "partitions_read": 72.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 72.0,
+                    "size of files read": 547356672.0,
+                    "number of partitions read": 72.0,
+                    "number of output rows": 16247790.0
+                  }
+                ]
+              }
+            }
+          ],
+          "best_wall_s": 0.498,
+          "wall_s_all": [
+            0.728,
+            0.553,
+            0.498
+          ],
+          "result": [
+            297542,
+            -2747615813885047790
+          ]
+        },
+        "partition_filter": {
+          "conf": {},
+          "runs": [
+            {
+              "label": "partition_pruning:partition_filter:0",
+              "result": [
+                297542,
+                -2747615813885047790
+              ],
+              "wall_s": 0.187,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 5,
+              "executor_run_ms": 43,
+              "input_bytes": 28854,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 179,
+              "shuffle_write_bytes": 179,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 193,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 1,
+                "executor_run_ms": 0,
+                "shuffle_read_bytes": 179,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 0.0,
+                "task_ms_p90": 0.0,
+                "task_ms_max": 0.0,
+                "skew_ratio_max_over_p50": null
+              },
+              "per_stage": [
+                {
+                  "stage_id": 190,
+                  "name": "parquet at NativeMethodAccessorImpl.java:0",
+                  "tasks": 1,
+                  "executor_run_ms": 1,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 1.0,
+                  "task_ms_p90": 1.0,
+                  "task_ms_max": 1.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 191,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 3,
+                  "executor_run_ms": 42,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 179,
+                  "task_ms_p50": 9.0,
+                  "task_ms_p90": 26.0,
+                  "task_ms_max": 26.0,
+                  "skew_ratio_max_over_p50": 2.89
+                },
+                {
+                  "stage_id": 193,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 0,
+                  "shuffle_read_bytes": 179,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 0.0,
+                  "task_ms_p90": 0.0,
+                  "task_ms_max": 0.0,
+                  "skew_ratio_max_over_p50": null
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 1.0,
+                "bytes_read": 9856614.4,
+                "partitions_read": 1.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 1.0,
+                    "size of files read": 9856614.4,
+                    "number of partitions read": 1.0,
+                    "number of output rows": 297542.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "partition_pruning:partition_filter:1",
+              "result": [
+                297542,
+                -2747615813885047790
+              ],
+              "wall_s": 0.143,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 5,
+              "executor_run_ms": 16,
+              "input_bytes": 28854,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 179,
+              "shuffle_write_bytes": 179,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 201,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 1,
+                "executor_run_ms": 0,
+                "shuffle_read_bytes": 179,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 0.0,
+                "task_ms_p90": 0.0,
+                "task_ms_max": 0.0,
+                "skew_ratio_max_over_p50": null
+              },
+              "per_stage": [
+                {
+                  "stage_id": 198,
+                  "name": "parquet at NativeMethodAccessorImpl.java:0",
+                  "tasks": 1,
+                  "executor_run_ms": 1,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 1.0,
+                  "task_ms_p90": 1.0,
+                  "task_ms_max": 1.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 199,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 3,
+                  "executor_run_ms": 15,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 179,
+                  "task_ms_p50": 2.0,
+                  "task_ms_p90": 11.0,
+                  "task_ms_max": 11.0,
+                  "skew_ratio_max_over_p50": 5.5
+                },
+                {
+                  "stage_id": 201,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 0,
+                  "shuffle_read_bytes": 179,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 0.0,
+                  "task_ms_p90": 0.0,
+                  "task_ms_max": 0.0,
+                  "skew_ratio_max_over_p50": null
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 1.0,
+                "bytes_read": 9856614.4,
+                "partitions_read": 1.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 1.0,
+                    "size of files read": 9856614.4,
+                    "number of partitions read": 1.0,
+                    "number of output rows": 297542.0
+                  }
+                ]
+              }
+            },
+            {
+              "label": "partition_pruning:partition_filter:2",
+              "result": [
+                297542,
+                -2747615813885047790
+              ],
+              "wall_s": 0.226,
+              "jobs": 3,
+              "stages": 3,
+              "tasks": 5,
+              "executor_run_ms": 212,
+              "input_bytes": 28854,
+              "output_bytes": 0,
+              "shuffle_read_bytes": 179,
+              "shuffle_write_bytes": 179,
+              "spill_disk_bytes": 0,
+              "heaviest_shuffle_stage": {
+                "stage_id": 209,
+                "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                "tasks": 1,
+                "executor_run_ms": 0,
+                "shuffle_read_bytes": 179,
+                "shuffle_write_bytes": 0,
+                "task_ms_p50": 0.0,
+                "task_ms_p90": 0.0,
+                "task_ms_max": 0.0,
+                "skew_ratio_max_over_p50": null
+              },
+              "per_stage": [
+                {
+                  "stage_id": 206,
+                  "name": "parquet at <unknown>:0",
+                  "tasks": 1,
+                  "executor_run_ms": 1,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 1.0,
+                  "task_ms_p90": 1.0,
+                  "task_ms_max": 1.0,
+                  "skew_ratio_max_over_p50": 1.0
+                },
+                {
+                  "stage_id": 207,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 3,
+                  "executor_run_ms": 211,
+                  "shuffle_read_bytes": 0,
+                  "shuffle_write_bytes": 179,
+                  "task_ms_p50": 70.0,
+                  "task_ms_p90": 73.0,
+                  "task_ms_max": 73.0,
+                  "skew_ratio_max_over_p50": 1.04
+                },
+                {
+                  "stage_id": 209,
+                  "name": "first at /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gh",
+                  "tasks": 1,
+                  "executor_run_ms": 0,
+                  "shuffle_read_bytes": 179,
+                  "shuffle_write_bytes": 0,
+                  "task_ms_p50": 0.0,
+                  "task_ms_p90": 0.0,
+                  "task_ms_max": 0.0,
+                  "skew_ratio_max_over_p50": null
+                }
+              ],
+              "sql": {
+                "join_operators": [],
+                "files_read": 1.0,
+                "bytes_read": 9856614.4,
+                "partitions_read": 1.0,
+                "aqe_skew": {},
+                "scans": [
+                  {
+                    "node": "Scan parquet",
+                    "number of files read": 1.0,
+                    "size of files read": 9856614.4,
+                    "number of partitions read": 1.0,
+                    "number of output rows": 297542.0
+                  }
+                ]
+              }
+            }
+          ],
+          "best_wall_s": 0.143,
+          "wall_s_all": [
+            0.187,
+            0.143,
+            0.226
+          ],
+          "result": [
+            297542,
+            -2747615813885047790
+          ]
+        }
+      },
+      "speedup_partition_vs_timestamp_filter": 3.48
+    }
+  }
+}

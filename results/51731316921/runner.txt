@@ -1,0 +1,10 @@
+image: ubuntu26 20261214.36.1
+cpus: 4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.8Gi        10Gi        48Mi       3.6Gi        13Gi
+Swap:          3.0Gi          0B       3.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   34G  111G  24% /
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)

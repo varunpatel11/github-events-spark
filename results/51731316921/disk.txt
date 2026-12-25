@@ -1,0 +1,4 @@
+7.4G	/home/runner/work/_temp/bench/raw
+570M	/home/runner/work/_temp/bench/lake/bronze
+112K	/home/runner/work/_temp/bench/lake/gold
+527M	/home/runner/work/_temp/bench/lake/silver

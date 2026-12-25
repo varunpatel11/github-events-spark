@@ -2,7 +2,7 @@
 
 Why the pipeline is shaped the way it is, what each tuning choice trades off, and what would change
 on a real cluster at 100x the volume. Measured numbers live in the README's Results section; this
-document quotes only the few it needs, from the same benchmark run (49465818874).
+document quotes only the few it needs, from the same benchmark run (51731316921).
 
 ## 1. Input and scope
 
@@ -69,13 +69,14 @@ Five small tables over human events: daily active actors and repos with day-over
 top repos by stars and forks per day (`dense_rank`, `lag` for the previous day), PR merge latency
 percentiles and buckets, and a push to PR-opened to PR-merged funnel per day.
 
-**Redundant-scan fix (post-run `49465818874`).** In committed benchmark run `49465818874`
+**Redundant-scan fix (verified in run `51731316921`).** In baseline run `49465818874`
 (`cae9c5a5`), `silver_write` scanned bronze **twice** (`files_read: 144`, 1.18 GB) because
 `flag_bots` self-joined the uncached `deduplicate(flatten(bronze))` frame, and `gold_write`
 scanned silver **five times** (`files_read: 360`, 2.69 GB) across the five gold builders.
 `pipeline.py` now persists both intermediate DataFrames (`StorageLevel.MEMORY_AND_DISK`) and
-unpersists them in `finally:` blocks so each step reads its upstream Parquet once. Existing
-benchmark numbers in the README stay tied to run `49465818874` until the next manual workflow run.
+unpersists them in `finally:` blocks. Run `51731316921` (`dc53d34`) verified `files_read: 72`
+for `silver_write` (591 MB), `files_read: 72` for `gold_write` (547 MB), and `files_read: 6`
+for `gold_checks` (gold tables only).
 
 ## 3. Data quality and reconciliation
 
@@ -108,17 +109,19 @@ Three variants, all checked to return identical rows (count plus `bit_xor(xxhash
    `skewedPartitionFactor` times the median and larger than `skewedPartitionThresholdInBytes`,
    splits it into several tasks and replicates the matching partition of the other side. The
    defaults (5x and 256 MB) are tuned for cluster-sized partitions; in the benchmark the join
-   shuffled 182.8 MB into 200 partitions, under 1 MB each on average, so the absolute threshold is
+   shuffled 183.2 MB into 200 partitions, under 1 MB each on average, so the absolute threshold is
    lowered to 4 MB. Coalescing is switched off so the partition count matches the baseline.
 3. **Salting, AQE off.** Keys with more rows than an average partition get `ceil(rows / average)`
    salts; their fact rows get a random salt and their dimension row is copied once per salt.
-   Detecting hot keys costs an extra aggregation (`hot_key_detection_wall_s`: `2.485 s` in run
-   `49465818874`), making end-to-end cost `~8.2 s` (`5.716 s` join + `2.485 s` detection).
+   Detecting hot keys costs an extra aggregation (`hot_key_detection_wall_s`: `3.594 s` in run
+   `51731316921`, `2.485 s` in `49465818874`), making end-to-end cost `~10.5 s` in `51731316921`
+   (`6.925 s` join + `3.594 s` detection).
 
-**Metrics collector note (post-run `49465818874`).** Run `49465818874` recorded
+**Metrics collector fix (verified in run `51731316921`).** Run `49465818874` recorded
 `join_operators: []` for `aqe_skew_join` because Spark's `/sql?details=true&planDescription=false`
 omitted the AQE-rewritten join node from `nodes`. `metrics.py` now requests `planDescription=true`
-and falls back to parsing the final `AdaptiveSparkPlan isFinalPlan=true` physical plan section.
+and falls back to parsing the final `AdaptiveSparkPlan isFinalPlan=true` physical plan section;
+run `51731316921` captured `join_operators: ["SortMergeJoin"]`.
 
 When to use which: AQE is free to turn on and handles skewed sort-merge and shuffled-hash joins,
 but not skewed aggregations, windows, or the preserved side of an outer join. Salting works
@@ -128,8 +131,8 @@ aggregations, two-stage aggregation (aggregate by key and salt, then by key) is 
 **Why the wall-clock effect is small on 4 cores.** A stage cannot finish faster than its slowest
 task, nor faster than total work divided by cores. With 4 cores the second bound dominates unless
 one partition holds more than about a quarter of the work; the straggler is partly hidden behind
-other tasks. In the benchmark the baseline join stage's tasks ran 8,068 ms in total, about 2.0 s
-per core, while the slowest task took 1,227 ms, so splitting that task could not shorten the stage
+other tasks. In the benchmark the baseline join stage's tasks ran 9,112 ms in total, about 2.3 s
+per core, while the slowest task took 1,259 ms, so splitting that task could not shorten the stage
 much. With 400 cores the first bound dominates and the straggler is the stage time. So the
 reported max/median task ratio is the more portable number; the wall-clock change is specific to
 this runner.
@@ -162,13 +165,13 @@ larger than the target would make one huge task; at that point repartition by
 partitions and merge small ones. Table formats do this at write time: Iceberg's
 `write.distribution-mode=hash` with `write.target-file-size-bytes`, or Delta's optimized writes.
 
-At this dataset's size one hour of silver is only about 7.5 MB (7.459 MB on average in the
-benchmark, 9.9 MB at most), so silver files are
+At this dataset's size one hour of silver is only about 7.6 MB (7.603 MB on average in the
+benchmark, 10.1 MB at most), so silver files are
 below the 128 MB target by construction. Partitioning by hour is chosen for the pruning experiment
 and for the 100x case; at this volume, date-only partitioning would give better-sized files.
 
-Note on the benchmark confound: in run `49465818874`, the naive layout wrote 1,018.4 MB across
-14,400 files while the compact layout wrote 537.0 MB across 72 files. The ~1.9x drop in compressed
+Note on the benchmark confound: in run `51731316921`, the naive layout wrote 1,018.3 MB across
+14,400 files while the compact layout wrote 547.4 MB across 72 files. The ~1.9x drop in compressed
 bytes (larger row groups and dictionary/RLE pages) contributes to the read speedup alongside fewer
 file opens and footer reads. Isolating file-count overhead alone would require padding or writing
 identical total compressed bytes under both layouts.
@@ -205,5 +208,5 @@ measured here is in the README; the shape of the changes:
   up the whole stage, so AQE skew handling (with its default thresholds) and salting for skewed
   aggregations stop being optional.
 - **Cost.** The README turns this run's pipeline time into vCPU-hours for the 100x volume (about
-  10 a day, by linear scaling); on spot capacity that is a small daily bill compared to keeping a
+  15 a day, by linear scaling); on spot capacity that is a small daily bill compared to keeping a
   cluster up, so the default is a job cluster per run that terminates when done.

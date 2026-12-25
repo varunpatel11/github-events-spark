@@ -46,12 +46,12 @@ Design choices and trade-offs, and what changes at 100x on Databricks or EMR:
 
 ## Results
 
-From [benchmark run 49465818874](https://github.com/varunpatel11/github-events-spark/actions/runs/49465818874)
-(`start_date=2025-01-14`, `days=3`, `repeats=3`), run on commit `cae9c5a`. Raw outputs are committed under [`results/49465818874/`](results/49465818874/) (`pipeline.json`, `experiments.json`, `manifest.json`, `runner.txt`, `disk.txt`, `RESULTS.md`) so the numbers stay publicly verifiable after the workflow artifact expires.
+From [benchmark run 51731316921](https://github.com/varunpatel11/github-events-spark/actions/runs/51731316921)
+(`start_date=2025-01-14`, `days=3`, `repeats=3`), run on commit `dc53d34`. Raw outputs are committed under [`results/51731316921/`](results/51731316921/) (`pipeline.json`, `experiments.json`, `manifest.json`, `runner.txt`, `disk.txt`, `RESULTS.md`) so the numbers stay publicly verifiable after the workflow artifact expires. (Prior baseline run [`49465818874`](results/49465818874/) on `cae9c5a` is kept for comparison.)
 The tables below are `gh-events render` output for that run's `pipeline.json` and
 `experiments.json`. "Best wall time" is the fastest of 3 runs.
 
-- Run: GitHub Actions run `49465818874`
+- Run: GitHub Actions run `51731316921`
 - Runner: GitHub-hosted `ubuntu26`, 4 vCPU, 15.6 GB RAM
 - Engine: Spark 4.1.4 (`local[*]`), Java 17.0.21.1, driver memory 10g, Python 3.12.16
 
@@ -61,65 +61,61 @@ The tables below are `gh-events render` output for that run's `pipeline.json` an
 | Compressed (gzip) | 7.90 GB |
 | Uncompressed JSON | 59.04 GB |
 | Events (lines) | 16,247,803 |
-| Download | 487.9 s |
+| Download | 648.6 s |
 
 | Step | Wall time | Rows | Output files | Output size | Shuffle written |
 |---|---|---|---|---|---|
-| bronze_write | 146.8 s | 16,247,803 | 72 | 591.4 MB | 0.0 MB |
-| silver_write | 72.4 s | 16,247,790 | 72 | 537.0 MB | 3,912.6 MB |
-| gold_write | 29.7 s | n/a | n/a | n/a | 652.0 MB |
+| bronze_write | 182.0 s | 16,247,803 | 72 | 591.4 MB | 0.0 MB |
+| silver_write | 124.5 s | 16,247,790 | 72 | 547.4 MB | 3,748.4 MB |
+| gold_write | 64.9 s | n/a | n/a | n/a | 649.9 MB |
 
-Bronze parsed 402 MB/s of JSON (101 MB/s per core). All pipeline steps including checks: 273.9 s.
+Bronze parsed 324 MB/s of JSON (81 MB/s per core). All pipeline steps including checks: 401.2 s.
 
-Data quality: 18/18 error gates passed, 3/3 warning thresholds passed, 1 informational metric (`silver_bot_rows` = 5,541,610; 22/22 checks in `pipeline.json`, where run `49465818874` recorded `silver_bot_rows` as `severity: "warn"` with `expected: null`; `quality.py` now labels it `"info"`). Bronze 16,247,803 rows = 0 corrupt + 0 rejected + 13 duplicates + 16,247,790 silver. Bots excluded from gold: 5,541,610 events.
+Data quality: 18/18 error gates passed, 3/3 warning thresholds passed, 1 informational metric (`silver_bot_rows` = 5,541,610, `severity: "info"`; 22/22 checks in `pipeline.json`). Bronze 16,247,803 rows = 0 corrupt + 0 rejected + 13 duplicates + 16,247,790 silver. Bots excluded from gold: 5,541,610 events.
 
 | Experiment | Variant | Best wall time | Key evidence |
 |---|---|---|---|
-| Skewed join | sort_merge_no_aqe | 4.1 s | join stage: 200 tasks, max task 1,227 ms vs median 29 ms (x42.31) |
-| Skewed join | aqe_skew_join | 4.2 s | join stage: 205 tasks, max task 284 ms vs median 30 ms (x9.47); AQE split 1 skewed partition(s) into 6 reads |
-| Skewed join | salted_no_aqe | 5.7 s (+ 2.5 s hot-key detection = 8.2 s total) | join stage: 200 tasks, max task 205 ms vs median 55 ms (x3.73) |
+| Skewed join | sort_merge_no_aqe | 4.8 s | join stage: 200 tasks, max task 1,259 ms vs median 32 ms (x39.34) |
+| Skewed join | aqe_skew_join | 4.6 s | join stage: 205 tasks, max task 272 ms vs median 32 ms (x8.5); AQE split 1 skewed partition(s) into 6 reads (`SortMergeJoin`) |
+| Skewed join | salted_no_aqe | 6.9 s (+ 3.6 s hot-key detection = 10.5 s total) | join stage: 200 tasks, max task 179 ms vs median 60 ms (x2.98) |
 | | profile | | top key `github-actions[bot]` = 20.07% of 16,247,790 rows; predicted partition skew x59.3; 6 hot keys salted |
-| Broadcast vs sort-merge (20,000-row dim) | sort_merge | 3.7 s | SortMergeJoin; shuffle written 157.9 MB |
-| Broadcast vs sort-merge (20,000-row dim) | broadcast_hash | 0.8 s | BroadcastHashJoin; shuffle written 0.0 MB |
-| Small files | naive | write 113.2 s, read 5.8 s | 14,400 files, 1,018.4 MB total, avg 0.071 MB, 14,400 under 1 MB |
-| Small files | compact | write 34.1 s, read 0.5 s | 72 files, 537.0 MB total, avg 7.459 MB, 0 under 1 MB |
-| Partition pruning | timestamp_filter | 0.3 s | files read 72, bytes read 537.1 MB |
-| Partition pruning | partition_filter | 0.1 s | files read 1, bytes read 9.6 MB |
+| Broadcast vs sort-merge (20,000-row dim) | sort_merge | 4.3 s | SortMergeJoin; shuffle written 158.0 MB |
+| Broadcast vs sort-merge (20,000-row dim) | broadcast_hash | 0.9 s | BroadcastHashJoin; shuffle written 0.0 MB |
+| Small files | naive | write 164.6 s, read 7.8 s | 14,400 files, 1,018.3 MB total, avg 0.071 MB, 14,400 under 1 MB |
+| Small files | compact | write 42.3 s, read 0.7 s | 72 files, 547.4 MB total, avg 7.603 MB, 0 under 1 MB |
+| Partition pruning | timestamp_filter | 0.5 s | files read 72, bytes read 547.4 MB |
+| Partition pruning | partition_filter | 0.1 s | files read 1, bytes read 9.9 MB |
 
 In every experiment, all variants returned the same rows (row count plus checksum).
 
 What the run shows:
 
-- **Broadcast join.** Controlled benchmark with auto-broadcast disabled (`autoBroadcastJoinThreshold=-1` and `adaptive.autoBroadcastJoinThreshold=-1`) on both variants; explicitly broadcasting the 20,000-row (366 KB) dimension cut the join from 3.7 s to 0.8 s and shuffle from 157.9 MB to ~0 (455 B). In default Spark (10 MB threshold), a 366 KB table is already auto-broadcast without a hint.
+- **Single-scan pipeline fixes verified.** Compared with run `49465818874`, persisting intermediates cut `silver_write` bronze reads from 144 files (2x, 1.18 GB) to **72 files (1x, 591 MB)**, `gold_write` silver reads from 360 files (5x, 2.69 GB) to **72 files (1x, 547 MB)**, and `gold_checks` reads from 78 files to **6 files** (gold tables only).
+- **Broadcast join.** Controlled benchmark with auto-broadcast disabled (`autoBroadcastJoinThreshold=-1` and `adaptive.autoBroadcastJoinThreshold=-1`) on both variants; explicitly broadcasting the 20,000-row (366 KB) dimension cut the join from 4.3 s to 0.9 s and shuffle from 158.0 MB to ~0 (455 B). In default Spark (10 MB threshold), a 366 KB table is already auto-broadcast without a hint.
 - **Small files.** Writing straight after a 200-partition shuffle produced 14,400 files of
   0.071 MB on average (**1.02 GB total**). Repartitioning by date and hour first produced 72 files
-  of 7.459 MB (**537 MB total**). The write went from 113.2 s to 34.1 s, and the same query over
-  the table from 5.8 s to 0.5 s. *Confound:* compaction also cut total Parquet bytes nearly in half
-  (better compression/dictionary encoding across larger row groups), so the 11.0x read speedup
-  (5.774 s to 0.525 s in `experiments.json`) reflects both reduced file-open/footer overhead and fewer bytes scanned—not file count alone.
-- **Partition pruning.** Filtering one hour on the partition columns read 1 file and 9.6 MB. The
-  same filter on the timestamp column read all 72 files and 537.1 MB (0.1 s against 0.3 s).
-- **Skew.** `github-actions[bot]` alone is 20.07% of silver rows. AQE's skew join split the hot
-  partition into 6 reads and cut the slowest join task from 1,227 ms to 284 ms, but wall time
-  did not improve (4.1 s without AQE, 4.2 s with it). On 4 cores the stage is bound by total task
-  time, not by its slowest task ([DESIGN.md, section 4](docs/DESIGN.md#4-skew)). Manual salting
-  evened the tasks out further but was slower, 5.7 s join time (**~8.2 s total** including 2.5 s
-  hot-key detection in `experiments.json`), because it adds work: its tasks ran 20.8 s
-  in total against 14.4 s for the baseline.
+  of 7.603 MB (**547 MB total**). The write went from 164.6 s to 42.3 s, and the same query over
+  the table from 7.8 s to 0.7 s. *Confound:* compaction also cut total Parquet bytes by ~46%
+  (better compression/dictionary encoding across larger row groups), so the 11.7x read speedup
+  (7.783 s to 0.666 s in `experiments.json`) reflects both reduced file-open/footer overhead and fewer bytes scanned—not file count alone.
+- **Partition pruning.** Filtering one hour on the partition columns read 1 file and 9.9 MB. The
+  same filter on the timestamp column read all 72 files and 547.4 MB (0.1 s against 0.5 s).
+- **Skew.** `github-actions[bot]` alone is 20.07% of silver rows. AQE's skew join (`SortMergeJoin`,
+  now captured via `planDescription=true`) split the hot partition into 6 reads and cut the slowest
+  join task from 1,259 ms to 272 ms, while wall time barely moved (4.8 s without AQE, 4.6 s with
+  it). On 4 cores the stage is bound by total task time, not by its slowest task
+  ([DESIGN.md, section 4](docs/DESIGN.md#4-skew)). Manual salting evened the tasks out further but
+  was slower, 6.9 s join time (**10.5 s total** including 3.6 s hot-key detection), because it adds
+  work: its tasks ran 23.9 s in total against 16.1 s for the baseline.
 
-Note on post-run fixes: `pipeline.py` now persists intermediate DataFrames to eliminate the
-redundant bronze (2x in `silver_write`) and silver (5x in `gold_write`) scans seen in run
-`49465818874`, and `metrics.py` now reads `planDescription=true` to capture AQE join operators
-(run `49465818874` logged `join_operators: []` for `aqe_skew_join`). Numbers above remain from run
-`49465818874` (`cae9c5a`) until the next manual benchmark workflow run.
+Limits: one run per commit, on a GitHub-hosted runner with 4 vCPU, with Spark in local mode (driver
+and executors in one JVM, so no network shuffle). Wall-clock times vary across runners (for example,
+the download took 648.6 s in `51731316921` vs 487.9 s in `49465818874`), so file counts, bytes
+scanned and task-time ratios carry over better than absolute seconds.
 
-Limits: one run, on one GitHub-hosted runner with 4 vCPU, with Spark in local mode (driver and
-executors in one JVM, so no network shuffle). Absolute times on a cluster will differ. File
-counts, bytes scanned and task-time ratios carry over better than wall-clock times.
-
-**Scaling arithmetic, not a measurement.** All pipeline steps took 273.9 s on 4 vCPU:
-273.9 s x 4 = 1,095.6 vCPU-seconds, about 0.30 vCPU-hours for three days or 0.10 a day. Scaled
-linearly to 100x one day, that is about 10 vCPU-hours a day. It leaves out the download (487.9 s),
+**Scaling arithmetic, not a measurement.** All pipeline steps took 401.2 s on 4 vCPU:
+401.2 s x 4 = 1,604.8 vCPU-seconds, about 0.45 vCPU-hours for three days or 0.15 a day. Scaled
+linearly to 100x one day, that is about 15 vCPU-hours a day. It leaves out the download (648.6 s),
 the experiments and any cluster overhead.
 
 ## Run it
